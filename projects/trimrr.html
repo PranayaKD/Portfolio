@@ -60,22 +60,25 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Phudu:wght@300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 
 <style>
   :root {
-    --bg: #F8FAFC; --surface: #FFFFFF; --surface-mid: #F1F5F9;
-    --accent: #1E40AF; --accent-soft: rgba(30,64,175,0.1);
-    --text: #0F172A; --muted: #475569; --border: #E2E8F0;
-    --radius-card: 16px; --radius-pill: 50px;
+    --bg: #F5F5F5; --surface: #FFFFFF; --surface-mid: #F3F4F6;
+    --accent: #FF5101; --accent-soft: rgba(255, 81, 1, 0.1);
+    --text: #111827; --muted: #374151; --border: #E5E7EB;
+    --heading-font: 'Phudu', sans-serif;
+    --body-font: 'Instrument Sans', sans-serif;
+    --radius-card: 20px; --radius-pill: 9999px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Archivo Narrow', sans-serif;
-    font-size: 16px; line-height: 1.7;
+    font-family: var(--body-font);
+    font-size: 16px; line-height: 1.72;
     color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
   }
   a { text-decoration: none; color: inherit; }
   a:focus-visible, button:focus-visible, .btn:focus-visible {
@@ -88,46 +91,59 @@
     transition: top 0.2s; font-weight: 700; font-size: 13px; text-transform: uppercase;
   }
   .skip-link:focus { top: 1rem; }
-  .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
-  nav { padding: 32px 0; border-bottom: 1px solid var(--border); }
+  .container { max-width: 840px; margin: 0 auto; padding: 0 24px; }
+  nav { padding: 28px 0; border-bottom: 1px solid var(--border); background: var(--surface); }
   nav a {
-    font-weight: 700; font-size: 13px; text-transform: uppercase;
-    letter-spacing: 1px; color: var(--accent);
+    font-family: var(--heading-font);
+    font-weight: 700; font-size: 14px; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text); transition: color 0.2s;
   }
+  nav a:hover { color: var(--accent); }
   main { padding: 64px 0; }
   .eyebrow {
-    font-weight: 700; font-size: 11px; text-transform: uppercase;
-    letter-spacing: 3px; color: var(--accent); display: block; margin-bottom: 16px;
+    font-weight: 700; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 2.5px; color: var(--accent); display: block; margin-bottom: 14px;
   }
   h1 {
-    font-family: 'Antonio', sans-serif; font-weight: 700; text-transform: uppercase;
-    font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1; color: var(--text); margin-bottom: 32px;
+    font-family: var(--heading-font); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 28px;
   }
   h2 {
-    font-family: 'Antonio', sans-serif; font-weight: 700; text-transform: uppercase;
-    font-size: 22px; color: var(--accent); margin-top: 40px; margin-bottom: 12px;
+    font-family: var(--heading-font); font-weight: 700; text-transform: uppercase;
+    font-size: 22px; letter-spacing: -0.01em; color: var(--text);
+    margin-top: 40px; margin-bottom: 12px;
   }
-  p { color: var(--muted); margin-bottom: 8px; }
-  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  p { color: var(--muted); margin-bottom: 10px; font-size: 1.05rem; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--surface-mid); border: 1px solid var(--border);
+    color: var(--text); padding: 2px 7px; border-radius: 5px; font-size: 0.875em;
+  }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .tag {
-    border: 1px solid var(--border); border-radius: var(--radius-pill);
-    padding: 6px 16px; font-size: 12px; font-weight: 700; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill);
+    padding: 6px 16px; font-size: 12px; font-weight: 600; color: var(--text);
   }
   .impact-box {
-    margin-top: 40px; padding: 24px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: var(--radius-card);
+    margin-top: 40px; padding: 28px; background: var(--surface);
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: var(--radius-card); box-shadow: 0 8px 24px rgba(0,0,0,0.04);
   }
-  .impact-box p { color: var(--text); font-weight: 700; }
-  .links { margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .impact-box p { color: var(--text); font-weight: 600; margin-bottom: 0; }
+  .links { margin-top: 48px; display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 28px; border-radius: var(--radius-pill);
-    font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+    padding: 13px 28px; border-radius: var(--radius-pill);
+    font-family: var(--heading-font); font-weight: 700; font-size: 14px;
+    text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.25s ease;
   }
-  .btn-primary { background: var(--accent); color: white; }
-  .btn-secondary { border: 1px solid var(--text); color: var(--text); }
-  footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 64px; }
-  footer p { font-size: 12px; color: var(--muted); }
+  .btn-primary { background: var(--accent) !important; color: #FFFFFF !important; border: 1px solid var(--accent); }
+  .btn-primary:hover { background: #E04800 !important; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 81, 1, 0.3); }
+  .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--text); transform: translateY(-2px); }
+  footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 64px; background: var(--surface); }
+  footer p { font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>

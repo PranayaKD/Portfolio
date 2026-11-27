@@ -6075,7 +6075,7 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   background: transparent;
-  z-index: 999;
+  z-index: 9999999;
 }
 
 .preloader svg {
@@ -6170,6 +6170,8 @@ input:focus-visible {
 /* ============= Header Start Here ======================= */
 .header {
   border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 999;
 }
 
 @media screen and (max-width: 1199px) {
@@ -6194,7 +6196,7 @@ input:focus-visible {
   inset-block-start: 0;
   inset-inline-end: 0;
   width: 100%;
-  z-index: 9;
+  z-index: 999;
   backdrop-filter: blur(24px);
   animation: slideDown 0.35s ease-out;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.1);
