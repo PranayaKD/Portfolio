@@ -1,97 +1,119 @@
-# Pranaya Kumar Dash — Python & Django Backend Developer Portfolio
+<div align="center">
 
-> Production-grade portfolio for **Pranaya Kumar Dash** (pranayakd) — a Python & Django Backend Engineer specializing in scalable REST APIs, database concurrency control, Redis/Celery async pipelines, and RAG-based AI systems.
+<!-- 3D Header Banner -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,11,20&height=220&section=header&text=Pranaya%20KD&fontSize=68&fontColor=FFFFFF&animation=fadeIn&desc=Python%20%26%20Django%20Backend%20Engineer%20%7C%20Personal%20Portfolio&descSize=18&descAlignY=72&descAlign=50" width="100%" alt="Pranaya KD Portfolio Banner"/>
 
-🔗 **Live Portfolio:** [https://www.pranayakd.in](https://www.pranayakd.in)
+[![Live Portfolio](https://img.shields.io/badge/Live_Site-pranayakd.in-FF5101?style=for-the-badge&logo=googlechrome&logoColor=white)](https://pranayakd.in/)
+[![GitHub Repo](https://img.shields.io/badge/Source_Code-PranayaKD%2FPortfolio-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PranayaKD/Portfolio)
+[![GSAP](https://img.shields.io/badge/Animations-GSAP_ScrollTrigger-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com/)
+[![Bootstrap](https://img.shields.io/badge/Layout-Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Case Studies](https://img.shields.io/badge/Case_Studies-Mermaid_Architecture-FF5101?style=for-the-badge&logo=mermaid&logoColor=white)](https://pranayakd.in/#portfolio)
 
----
+<br/>
 
-## 💎 Architecture & Design (2026 Edition)
+**Personal engineering portfolio of [Pranaya Kumar Dash](https://pranayakd.in/) — Python & Django Backend Engineer based in Bengaluru, India.**  
+Built to showcase production backend systems (**Rentora**, **ShopperMart**, **Trimrr**, **Cliniq.ai**) with interactive case studies, system architecture diagrams, and smooth scroll-driven motion.
 
-This portfolio is engineered with premium-tier frontend and full SEO compliance:
+[Explore Live Site](https://pranayakd.in/) • [Visual Previews](#-visual-showcase--previews) • [Featured Projects](#-featured-projects) • [Tech Stack](#️-complete-tech-stack)
 
-- **3D WebGL Hero**: Three.js-powered animated icosahedron with mouse-reactive parallax
-- **Smooth Scroll Engine**: Lenis smooth scroll + GSAP entrance animations
-- **Modern Design System**: Sapphire accent palette, glassmorphism cards, responsive typography
-- **Boneyard Skeleton Loader**: Custom image-only shimmer loading system
-- **SEO Mastery**: JSON-LD Schema (`Person`, `SoftwareSourceCode`, `FAQPage`, `BreadcrumbList`), Open Graph, Twitter Cards, canonical tags, WebP images
-- **Case Study Architecture**: Dedicated project pages with Mermaid.js system architecture diagrams
-
----
-
-## 🛠 Tech Stack
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Backend** | Python 3.12, Django, Django REST Framework, FastAPI |
-| **Databases** | PostgreSQL (B-Tree Indexing, PGVector), MySQL |
-| **Async & Cache** | Redis (Cache-Aside), Celery Task Workers |
-| **AI / LLM** | RAG Pipelines, PGVector Embeddings, OpenAI Function Calling, Pydantic, LangChain |
-| **Auth & Security** | JWT, OAuth2, Token Bucket Rate Limiting |
-| **Cloud & DevOps** | AWS (EC2, S3, RDS), Docker, GitHub Actions |
-| **Frontend** | HTML5, CSS3, JavaScript ES6+, HTMX, Three.js, GSAP, Lenis |
+</div>
 
 ---
 
-## 📦 Featured Projects
+## 📸 Visual Showcase & Previews
 
-### 1. Cliniq.ai — AI Healthcare Management SaaS
-RAG-powered medical management platform using PGVector embeddings for semantic patient record retrieval, Pydantic schema validation for zero-hallucination triaging, and Celery async pipelines.
-- **Stack:** Python, Django, PGVector, RAG Architecture, Celery
-- **Case Study:** [cliniq-ai.html](projects/cliniq-ai.html)
+<div align="center">
+  <h3>Desktop Hero & Interactive Profile Pill</h3>
+  <img src="./docs/images/portfolio_hero_preview.png" alt="Pranaya KD Portfolio Desktop Hero" width="92%" style="border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.25);"/>
+</div>
 
-### 2. Trimrr — URL Shortener SaaS
-High-throughput URL shortener with Redis Cache-Aside for sub-10ms redirects, Token Bucket rate limiting, Razorpay webhook subscription sync, and async malware scanning via Celery.
-- **Stack:** Django, Redis, Celery, Razorpay, HTMX
-- **Case Study:** [trimrr.html](projects/trimrr.html)
+<br/>
 
-### 3. Drive In Style — Luxury Car Booking Platform
-Concurrency-safe booking system using PostgreSQL `select_for_update()` pessimistic row locking combined with Redis distributed locks across a 15-minute checkout window.
-- **Stack:** Django, PostgreSQL, Redis, Stripe
-- **Case Study:** [drive-in-style.html](projects/drive-in-style.html)
-
-### 4. Rentora — Peer-to-Peer Car Rental Marketplace
-Trust-based asset rental marketplace with automated KYC verification, atomic state transitions via `transaction.atomic()`, and multi-column B-Tree index optimization.
-- **Stack:** Django, PostgreSQL, KYC Auth
-- **Case Study:** [rentora.html](projects/rentora.html)
-
-### 5. ShopperMart — E-Commerce Platform
-Full-stack e-commerce with ORM query evaluation tuning (`select_related` / `prefetch_related`), composite database indexing, reducing SQL query count by 50%.
-- **Stack:** Django, MySQL, ORM Optimization
-- **Case Study:** [shoppermart.html](projects/shoppermart.html)
-
-### 6. AI Assistant — Voice-Enabled Task Orchestration
-Python task orchestration engine using OpenAI Function Calling with strict JSON Schema validation and Pydantic model enforcement for deterministic tool execution.
-- **Stack:** Python, OpenAI Function Calling, Speech API
-- **Case Study:** [ai-assistant.html](projects/ai-assistant.html)
-
-### 7. Smart Bookmarker — Browser Productivity Tool
-Zero-dependency, event-driven JavaScript bookmarking tool using LocalStorage for sub-50ms instant search and categorization.
-- **Stack:** JavaScript ES6+, DOM API, LocalStorage
-- **Case Study:** [smart-bookmarker.html](projects/smart-bookmarker.html)
-
-### 8. Jyotiksha Security — Commercial Lead Portal
-Modular Django backend for a private security agency featuring custom inquiry routing, anti-spam rate limiting, and an optimized mobile responsive interface.
-- **Stack:** Django, Commercial Architecture
-- **Case Study:** [jyotiksha-security.html](projects/jyotiksha-security.html)
+<div align="center">
+  <table width="100%">
+    <tr>
+      <td width="65%" align="center">
+        <h4>Featured Work & Live Project Cards</h4>
+        <img src="./docs/images/portfolio_work_preview.png" alt="Featured Work Section" width="100%" style="border-radius: 8px;"/>
+      </td>
+      <td width="35%" align="center">
+        <h4>Mobile-First Responsive View</h4>
+        <img src="./docs/images/portfolio_mobile_preview.png" alt="Portfolio Mobile View" width="85%" style="border-radius: 8px;"/>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
-## 📊 Key Engineering Metrics
+## ⚡ Core Engineering & Design Highlights
 
-| Metric | Result |
-| :--- | :--- |
-| DB query reduction (ShopperMart) | **50% fewer SQL calls** |
-| URL redirect latency (Trimrr) | **Sub-10ms via Redis Cache-Aside** |
-| Double-booking defects (Drive In Style) | **0% — Pessimistic row locking** |
-| AI triage latency (Cliniq.ai) | **<300ms record extraction** |
-| Intent recognition (AI Assistant) | **95% accuracy** |
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           PORTFOLIO ARCHITECTURE                            │
+├───────────────────────┬──────────────────────────┬──────────────────────────┤
+│   Interactive Navbar  │   Scroll Choreography    │   Project Case Studies   │
+│  iOS Profile Card     │  GSAP ScrollSmoother     │  Mermaid.js Flowcharts   │
+│  6 Direct Action Links│  Scroll-Path Keyframes   │  Live Render Deployments │
+│  Ink-Black Drawer     │  maskRiseUp Text Reveal  │  Unified Phudu Theme     │
+└───────────────────────┴──────────────────────────┴──────────────────────────┘
+```
+
+- **Interactive Navbar & Profile Card**: Crisp circular avatar pill (`Pranaya KD`) that opens a clean white iOS-style profile card with direct links to LinkedIn, GitHub, Naukri Profile PDF, Instagram, Gmail, and Phone.
+- **Ink-Black Navigation Drawer**: Full-screen `#000000` off-canvas menu with `#FFFFFF` typography, `#FF5101` brand orange hover/CTA accents, and smooth open/close transitions.
+- **Scroll-Driven Motion**: Powered by **GSAP ScrollSmoother** & **ScrollTrigger**, featuring a scrubbed **scroll-path keyframe thread** through Education, Training, and Certifications, plus `maskRiseUp` text reveals.
+- **Real Live Project Previews**: Showcases **Rentora**, **ShopperMart**, **Trimrr**, and **Cliniq.ai** with real hero screenshots, live Render demo links, and dedicated case-study pages with **Mermaid.js** system architecture diagrams.
+- **Responsive Across Devices**: Mobile-first grid and flex refinements (`< 992px` and `< 576px`) ensuring clean single-column stacking and zero horizontal overflow.
 
 ---
 
-## 📬 Contact
+## 🛠️ Complete Tech Stack
 
-📧 Email: dashpranaya28@gmail.com
-🔗 LinkedIn: [linkedin.com/in/pranayakd28](https://www.linkedin.com/in/pranayakd28)
-🐙 GitHub: [github.com/PranayaKD](https://github.com/PranayaKD)
-🌐 Portfolio: [pranayakd.in](https://www.pranayakd.in)
+| Domain | Technology / Library | Role in Portfolio |
+| :--- | :--- | :--- |
+| **Markup & Structure** | **HTML5 (Semantic)** | Accessible, SEO-structured single-page portfolio + 8 case study pages |
+| **Styling & Grid** | **CSS3 + Bootstrap 5** | Responsive layout, custom `#F5F5F5` / `#000000` / `#FF5101` design system |
+| **Typography** | **Phudu & Instrument Sans** | Bold geometric display headings paired with clean readable body copy |
+| **Motion & Scroll** | **GSAP 3 + ScrollSmoother + ScrollTrigger** | Smooth scrolling, pinned `works` title, and scroll-path keyframe orb |
+| **Diagrams** | **Mermaid.js** | Interactive system architecture flowcharts on project case-study pages |
+| **Icons** | **Phosphor Icons + Devicon** | Crisp UI icons and authentic tech-stack badges |
+| **Hosting** | **GitHub Pages** | Automated CI/CD deployment via GitHub Actions on `main` |
+
+---
+
+## 🚀 Featured Projects
+
+| # | Project | Stack | Live Demo | Case Study |
+| :-: | :--- | :--- | :---: | :---: |
+| `01` | **Rentora** — Self-Drive Car Rental Engine | `Django`, `PostgreSQL`, `Redis`, `Razorpay` | [Live App](https://rentora-6d1s.onrender.com/) | [Read Case Study](./projects/rentora.html) |
+| `02` | **ShopperMart** — E-Commerce Platform | `Django`, `PostgreSQL`, `HMAC-SHA256` | [Live App](https://shoppermart.onrender.com) | [Read Case Study](./projects/shoppermart.html) |
+| `03` | **Trimrr** — URL Analytics SaaS | `Django`, `HTMX`, `Redis`, `Celery` | [Live App](https://trimrr-3e02.onrender.com/) | [Read Case Study](./projects/trimrr.html) |
+| `04` | **Cliniq.ai** — AI Healthcare SaaS | `Python`, `Django`, `PGVector`, `RAG` | — | [Read Case Study](./projects/cliniq-ai.html) |
+
+---
+
+## 💻 Local Setup
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/PranayaKD/Portfolio.git
+cd Portfolio
+
+# 2. Start a local static server
+python -m http.server 8000
+```
+
+Open `http://localhost:8000` in your browser to preview locally.
+
+---
+
+## 📄 Copyright & Author
+
+Developed by **[PranayaKD](https://pranayakd.in/)** ([Pranaya Kumar Dash](https://github.com/PranayaKD)).  
+Portfolio: **[https://pranayakd.in/](https://pranayakd.in/)**  
+
+© 2026 Pranaya Kumar Dash. All rights reserved.
+
+<div align="center">
+  <sub>⭐ If you like this portfolio, feel free to star the repository!</sub>
+</div>
