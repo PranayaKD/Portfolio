@@ -46,17 +46,26 @@ Built to showcase production backend systems (**Rentora**, **ShopperMart**, **Tr
 
 ---
 
-## ⚡ Core Engineering & Design Highlights
+## ⚡ Core Engineering & Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           PORTFOLIO ARCHITECTURE                            │
-├───────────────────────┬──────────────────────────┬──────────────────────────┤
-│   Interactive Navbar  │   Scroll Choreography    │   Project Case Studies   │
-│  iOS Profile Card     │  GSAP ScrollSmoother     │  Mermaid.js Flowcharts   │
-│  6 Direct Action Links│  Scroll-Path Keyframes   │  Live Render Deployments │
-│  Ink-Black Drawer     │  maskRiseUp Text Reveal  │  Unified Phudu Theme     │
-└───────────────────────┴──────────────────────────┴──────────────────────────┘
+```mermaid
+flowchart TD
+    User([Visitor / Recruiter Browser]) --> GHPages[GitHub Pages CDN]
+    GHPages --> Index[index.html — Single-Page Core]
+
+    subgraph UI["Interactive Frontend & Motion"]
+        Index --> Navbar[iOS Profile Pill & 6-Link Card]
+        Index --> Drawer[Ink-Black Off-Canvas Drawer]
+        Index --> GSAP[GSAP ScrollSmoother + ScrollTrigger]
+        GSAP --> Thread[Scroll-Path Keyframe Thread]
+        Index --> Mask[maskRiseUp Text Reveals]
+    end
+
+    subgraph Projects["Case Studies & Live Deployments"]
+        Index --> Cases[projects/*.html — Phudu + Instrument Sans]
+        Cases --> Mermaid[Mermaid.js System Flowcharts]
+        Index --> Live[Live Render Apps: Rentora • ShopperMart • Trimrr]
+    end
 ```
 
 - **Interactive Navbar & Profile Card**: Crisp circular avatar pill (`Pranaya KD`) that opens a clean white iOS-style profile card with direct links to LinkedIn, GitHub, Naukri Profile PDF, Instagram, Gmail, and Phone.
