@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- 3D Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,11,20&height=220&section=header&text=Pranaya%20KD&fontSize=68&fontColor=FFFFFF&animation=fadeIn&desc=Python%20%26%20Django%20Backend%20Engineer%20%7C%20Personal%20Portfolio&descSize=18&descAlignY=72&descAlign=50" width="100%" alt="Pranaya KD Portfolio Banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0B0F,55:1F1F2E,100:FF5101&height=220&section=header&text=Pranaya%20KD&fontSize=68&fontColor=FFFFFF&animation=fadeIn&desc=Python%20and%20Django%20Backend%20Engineer%20%7C%20Portfolio&descSize=18&descAlignY=72&descAlign=50" width="100%" alt="Pranaya KD Portfolio Banner"/>
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Site-pranayakd.in-FF5101?style=for-the-badge&logo=googlechrome&logoColor=white)](https://pranayakd.in/)
 [![GitHub Repo](https://img.shields.io/badge/Source_Code-PranayaKD%2FPortfolio-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PranayaKD/Portfolio)
