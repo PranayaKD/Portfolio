@@ -699,68 +699,6 @@
       transform: none !important;
     }
 
-    .experience-scroll-thread {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 40px;
-      bottom: 40px;
-      width: 2px;
-      background: rgba(255, 255, 255, 0.12);
-      z-index: 2;
-      pointer-events: none;
-      display: none;
-    }
-
-    @media (min-width: 1200px) {
-      .experience-scroll-thread {
-        display: block;
-      }
-
-      #experience .exp-zig-zag-block {
-        width: 46% !important;
-      }
-
-      #experience .exp-zig-zag-left {
-        margin-right: auto !important;
-        margin-left: 0 !important;
-      }
-
-      #experience .exp-zig-zag-right {
-        margin-left: auto !important;
-        margin-right: 0 !important;
-      }
-    }
-
-    .experience-thread-fill {
-      width: 100%;
-      height: 0%;
-      background: linear-gradient(to bottom, #CCFF00, #CCFF00);
-      box-shadow: 0 0 12px rgba(204, 255, 0, 0.6);
-    }
-
-    .experience-thread-orb {
-      position: absolute;
-      top: 0%;
-      left: 50%;
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      background: #CCFF00;
-      border: 2px solid #FFFFFF;
-      transform: translate(-50%, -50%) rotate(0deg) scale(1);
-      box-shadow: 0 0 16px rgba(204, 255, 0, 0.9);
-      will-change: top, transform;
-    }
-
-    .feature-three-single {
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
-    }
-
-    .feature-three-single.is-scroll-active {
-      border-color: rgba(204, 255, 0, 0.45) !important;
-    }
-
     /* Nudge Hero left & right cards slightly downward on desktop */
     @media (min-width: 1200px) {
       .banner-three-left,
@@ -849,6 +787,12 @@
       letter-spacing: -0.05em;
       color: #000000;
       user-select: none;
+    }
+
+    @media (max-width: 1199px) {
+      .about-cloth-hint {
+        display: none;
+      }
     }
 
     .about-cloth-hint span {
@@ -1227,7 +1171,7 @@
             </ul>
             <div class="tw-mt-4">
               <a class="btn-offcanvas-cv text-uppercase fw-bold d-inline-block"
-                href="./assets/Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf"
+                href="./assets/Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf?v=2"
                 download="Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf">
                 DOWNLOAD CV
               </a>
@@ -1426,7 +1370,7 @@
       <!-- Header Button Start  -->
       <div class="header-three-button d-none d-md-block">
         <a class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md"
-          href="./assets/Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf"
+          href="./assets/Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf?v=2"
           download="Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf">
           download cv
           <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
@@ -1852,16 +1796,6 @@
         </section>
         <section class="portfolio-three-area py-120 position-relative z-1" id="portfolio">
           <div class="container tw-container-1800-px">
-            <!-- Visible Section Title -->
-            <div class="row tw-mb-10">
-              <div class="col-xl-12 text-center">
-                <span class="text-main-two-600 text-uppercase fw-bold tw-text-base tw-mb-2 d-block"
-                  style="letter-spacing: 2px;">Featured Work</span>
-                <h2 class="tw-text-15 text-white text-uppercase font-heading fw-bold mb-0">Selected Projects & Case
-                  Studies</h2>
-              </div>
-            </div>
-
             <div class="portfolio-three-shape position-relative z-n1 tw-mb-8">
               <h3 class="portfolio-three-shape-title">works</h3>
             </div>
@@ -2623,12 +2557,14 @@
         grabRadius: 0.14, carryRadius: 0.22, gravity: 2.6,
         tilt: -6, turn: 0, perspective: 0.45, maxSpeed: 12, steps: 8
       };
-      var NX = 42, NY = 38, N = NX * NY;
+      // Odd NX guarantees PIN_M sits at exact u = 0.5 for symmetric left/right drapes
+      var NX = 43, NY = 38, N = NX * NY;
       var CH = S.size, CW = S.size * S.aspect;
 
       var t = S.tilt * Math.PI / 180, r = S.turn * Math.PI / 180;
       var ct = Math.cos(t), st = Math.sin(t), cr = Math.cos(r), sr = Math.sin(r);
       var R = [cr, 0, sr, st * sr, ct, -st * cr, -ct * sr, st, ct * cr];
+      var R_COL = new Float32Array([R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]);
       var CAM = Math.exp(Math.log(18) * (1 - S.perspective) + Math.log(1.7) * S.perspective);
       var view = { cx: 0.5, cy: 0.5, zoom: 1, aspect: 1, w: 1, h: 1 };
 
@@ -2639,7 +2575,7 @@
         view.w = w; view.h = h; view.aspect = w / h;
         view.zoom = Math.min(1, 0.92 * view.aspect / (CW * 1.1));
         var topQ = 0.5 * CH, topZ = st * topQ, topY = ct * topQ;
-        view.cy = topY * (CAM / Math.max(CAM - topZ, 1e-3)) * view.zoom + 0.015;
+        view.cy = topY * (CAM / Math.max(CAM - topZ, 1e-3)) * view.zoom + 0.025;
         var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
         if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; resizeShadow(); }
       }
@@ -2659,12 +2595,12 @@
         rest[k * 3] = flat[k * 2]; rest[k * 3 + 1] = flat[k * 2 + 1]; rest[k * 3 + 2] = crease(u, v);
         invMass[k] = 1;
       }
-      var PIN_L = (NY - 1) * NX, PIN_M = (NY - 1) * NX + (NX >> 1), PIN_R = N - 1, roll = S.pinRoll * Math.PI / 180;
+      var PIN_L = (NY - 1) * NX, PIN_M = (NY - 1) * NX + ((NX - 1) >> 1), PIN_R = N - 1, roll = S.pinRoll * Math.PI / 180;
       var half = 0.5 * CW * S.spread, top = 0.5 * CH;
       var pins = [
         { k: PIN_L, x: -half * Math.cos(roll), y: top + half * Math.sin(roll), z: 0 },
         { k: PIN_M, x: 0, y: top, z: 0 },
-        { k: PIN_R, x:  half * Math.cos(roll) + 0.05 * CW, y: top - half * Math.sin(roll), z: 0 }
+        { k: PIN_R, x:  half * Math.cos(roll), y: top - half * Math.sin(roll), z: 0 }
       ];
       invMass[PIN_L] = 0; invMass[PIN_M] = 0; invMass[PIN_R] = 0;
 
@@ -2687,9 +2623,9 @@
 
       var reachL = new Float32Array(N), reachM = new Float32Array(N), reachR = new Float32Array(N);
       for (k = 0; k < N; k++) {
-        reachL[k] = 1.06 * Math.hypot(flat[k * 2] - flat[PIN_L * 2], flat[k * 2 + 1] - flat[PIN_L * 2 + 1]);
-        reachM[k] = 1.08 * Math.hypot(flat[k * 2] - flat[PIN_M * 2], flat[k * 2 + 1] - flat[PIN_M * 2 + 1]);
-        reachR[k] = 1.06 * Math.hypot(flat[k * 2] - flat[PIN_R * 2], flat[k * 2 + 1] - flat[PIN_R * 2 + 1]);
+        reachL[k] = 1.03 * Math.hypot(flat[k * 2] - flat[PIN_L * 2], flat[k * 2 + 1] - flat[PIN_L * 2 + 1]);
+        reachM[k] = 1.03 * Math.hypot(flat[k * 2] - flat[PIN_M * 2], flat[k * 2 + 1] - flat[PIN_M * 2 + 1]);
+        reachR[k] = 1.03 * Math.hypot(flat[k * 2] - flat[PIN_R * 2], flat[k * 2 + 1] - flat[PIN_R * 2 + 1]);
       }
       for (k = 0; k < N; k++) {
         var v0 = (k / NX | 0) / (NY - 1), draw0 = S.spread + (1 - S.spread) * (1 - v0) * (1 - v0);
@@ -2744,13 +2680,13 @@
         carry[k] = 1; canvas.classList.add("is-held"); return true;
       }
       function endGrab() { grab.on = false; pointer.down = false; canvas.classList.remove("is-held"); }
+      var reaches = [reachL, reachM, reachR];
       function aim() {
         var back = (CAM - grab.depth) / CAM;
         var vx = pointer.x * back + grab.ox, vy = pointer.y * back + grab.oy, vz = grab.depth;
         target[0] = R[0] * vx + R[3] * vy + R[6] * vz;
         target[1] = R[1] * vx + R[4] * vy + R[7] * vz;
         target[2] = R[2] * vx + R[5] * vy + R[8] * vz;
-        var reaches = [reachL, reachM, reachR];
         for (var p = 0; p < pins.length; p++) {
           var pin = pins[p], reach = reaches[p][grab.k];
           var dx = target[0] - pin.x, dy = target[1] - pin.y, dz = target[2] - pin.z, l = Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -2772,17 +2708,25 @@
         canvas.addEventListener(type, function (e) { if (e.pointerId === pointer.id || !grab.on) endGrab(); });
       });
       canvas.addEventListener("pointerleave", function () { if (!grab.on) canvas.classList.remove("is-over"); });
+      canvas.addEventListener("touchstart", function (e) {
+        var touch = e.changedTouches[0];
+        if (!touch) return;
+        toScreen(touch.clientX, touch.clientY);
+        if (pick() >= 0 && e.cancelable) e.preventDefault();
+      }, { passive: false });
+      canvas.addEventListener("touchmove", function (e) { if (grab.on && e.cancelable) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
       var clock = 0, sweep = false;
       function step(h) {
-        clock += h; var T = clock, k, n;
+        clock += h; var T = clock, k, n, ddx = 0, ddy = 0, ddz = 0;
         var damp = Math.exp(-(0.15 + (6 - 0.15) * S.damping) * h);
         var gust = 0.6 + 0.4 * Math.sin(0.37 * T) * Math.sin(0.23 * T + 1.0);
         var wind = (reduced.matches ? 0 : S.flutter) * 2.4 * gust;
         var hh = h * h, maxMove = S.maxSpeed * h;
         if (grab.on) {
           aim(); var gk = grab.k;
-          var ddx = target[0] - pos[gk * 3], ddy = target[1] - pos[gk * 3 + 1], ddz = target[2] - pos[gk * 3 + 2];
+          ddx = target[0] - pos[gk * 3]; ddy = target[1] - pos[gk * 3 + 1]; ddz = target[2] - pos[gk * 3 + 2];
         }
         for (k = 0; k < N; k++) {
           if (invMass[k] === 0) continue;
@@ -2834,19 +2778,27 @@
         var p = gl.createProgram();
         gl.attachShader(p, shader(gl.VERTEX_SHADER, vs)); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
         attribs.forEach(function (name, at) { gl.bindAttribLocation(p, at, name); });
-        gl.linkProgram(p); return p;
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        return p;
       }
       function uniforms(p, names) { var o = {}; names.forEach(function (n) { o[n] = gl.getUniformLocation(p, n); }); return o; }
 
       var CLOTH_VS = "attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv; uniform mat3 uR; uniform float uCam; uniform vec4 uView; uniform float uAspect; varying vec3 vNor; varying vec2 vUv; varying vec3 vPos; void main(){ vec3 q = uR * aPos; float p = uCam / max(uCam - q.z, 1e-3); vec2 s = q.xy * p * uView.z; vNor = uR * aNor; vUv = aUv; vPos = q; gl_Position = vec4(2.0 * (uView.x + s.x / uAspect) - 1.0, 1.0 - 2.0 * (uView.y - s.y), -q.z * uView.w, 1.0); }";
-      var CLOTH_FS = "precision highp float; uniform sampler2D uPrint; uniform float uCam; uniform float uReady; varying vec3 vNor; varying vec2 vUv; varying vec3 vPos; void main(){ vec3 n = normalize(vNor); if (n.z < 0.0) n = -n; vec3 V = normalize(vec3(0.0, 0.0, uCam) - vPos); vec3 Rf = reflect(-V, n); vec3 KEY = normalize(vec3(-0.42, 0.45, 0.79)); float nl = max(dot(n, KEY), 0.0); vec3 print = pow(texture2D(uPrint, vUv).rgb, vec3(2.2)); print = mix(vec3(0.05, 0.05, 0.07), print, uReady); float shade = 0.50 + 0.65 * nl + 0.08 * n.y; float key = pow(max(dot(Rf, KEY), 0.0), 24.0); vec3 colour = print * shade + vec3(1.0, 0.45, 0.2) * 0.22 * key; gl_FragColor = vec4(pow(clamp(colour, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0); }";
+      var CLOTH_FS = "precision highp float; uniform sampler2D uPrint; uniform float uCam; uniform float uReady; varying vec3 vNor; varying vec2 vUv; varying vec3 vPos; void main(){ vec3 n = normalize(vNor); if (n.z < 0.0) n = -n; vec3 V = normalize(vec3(0.0, 0.0, uCam) - vPos); vec3 Rf = reflect(-V, n); vec3 KEY = normalize(vec3(-0.42, 0.45, 0.79)); float nl = max(dot(n, KEY), 0.0); vec3 print = pow(texture2D(uPrint, vUv).rgb, vec3(2.2)); print = mix(vec3(0.05, 0.05, 0.07), print, uReady); float shade = 0.56 + 0.58 * nl + 0.06 * n.y; float key = pow(max(dot(Rf, KEY), 0.0), 28.0); vec3 colour = print * shade + vec3(1.0) * 0.14 * key; gl_FragColor = vec4(pow(clamp(colour, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0); }";
+      var MASK_VS = "attribute vec3 aPos; uniform mat3 uR; uniform float uCam; uniform vec4 uView; uniform float uAspect; void main(){ vec3 q = uR * aPos; float p = uCam / max(uCam - q.z, 1e-3); vec2 s = q.xy * p * uView.z; gl_Position = vec4(2.0 * (uView.x + s.x / uAspect) - 1.0, 1.0 - 2.0 * (uView.y - s.y), -q.z * uView.w, 1.0); }";
       var MASK_FS = "precision mediump float; void main(){ gl_FragColor = vec4(1.0); }";
       var QUAD_VS = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
       var SHADOW_FS = "precision mediump float; uniform sampler2D uMask; uniform vec2 uTexel; uniform vec2 uShift; uniform float uBlur; uniform float uDark; varying vec2 vUv; void main(){ vec2 uv = vUv - uShift; float a = 0.0; float total = 0.0; for (int j = -3; j <= 3; j++) for (int i = -3; i <= 3; i++) { vec2 o = vec2(float(i), float(j)); float w = exp(-dot(o, o) / 6.0); a += w * texture2D(uMask, uv + o * uTexel * uBlur).r; total += w; } a = uDark * a / total; gl_FragColor = vec4(vec3(0.07, 0.07, 0.12) * a, a); }";
 
-      var clothProg = program(CLOTH_VS, CLOTH_FS, ["aPos", "aNor", "aUv"]);
-      var maskProg = program(CLOTH_VS, MASK_FS, ["aPos", "aNor", "aUv"]);
-      var shadowProg = program(QUAD_VS, SHADOW_FS, ["aPos"]);
+      var clothProg, maskProg, shadowProg;
+      try {
+        clothProg = program(CLOTH_VS, CLOTH_FS, ["aPos", "aNor", "aUv"]);
+        maskProg = program(MASK_VS, MASK_FS, ["aPos"]);
+        shadowProg = program(QUAD_VS, SHADOW_FS, ["aPos"]);
+      } catch (err) {
+        giveUp(); return;
+      }
       var U = uniforms(clothProg, ["uR", "uCam", "uView", "uAspect", "uPrint", "uReady"]);
       var UM = uniforms(maskProg, ["uR", "uCam", "uView", "uAspect"]);
       var US = uniforms(shadowProg, ["uMask", "uTexel", "uShift", "uBlur", "uDark"]);
@@ -2859,6 +2811,8 @@
         index[at++] = k + 1; index[at++] = k + NX + 1; index[at++] = k + NX;
       }
       var posBuf = gl.createBuffer(), norBuf = gl.createBuffer(), uvBuf = gl.createBuffer(), idxBuf = gl.createBuffer(), quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.bufferData(gl.ARRAY_BUFFER, nor, gl.DYNAMIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -2868,6 +2822,8 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([15, 15, 20, 255]));
       var image = new Image();
       image.onload = function () {
+        if (lost) return;
+        gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, printTex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
@@ -2892,30 +2848,32 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       }
 
-      function bindCloth(u) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
-        gl.uniformMatrix3fv(u.uR, false, [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]);
+      function setViewUniforms(u) {
+        gl.uniformMatrix3fv(u.uR, false, R_COL);
         gl.uniform1f(u.uCam, CAM); gl.uniform1f(u.uAspect, view.aspect);
         gl.uniform4f(u.uView, view.cx, view.cy, view.zoom, 0.5);
       }
 
       function draw() {
+        if (lost) return;
         normals();
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
-        gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.bufferData(gl.ARRAY_BUFFER, nor, gl.DYNAMIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
+        gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nor);
+
         gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
         gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo); gl.viewport(0, 0, SW, SH);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(maskProg); bindCloth(UM);
+        gl.useProgram(maskProg);
+        gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        setViewUniforms(UM);
         gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        gl.useProgram(shadowProg); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2);
+        gl.useProgram(shadowProg);
         gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
         gl.uniform1i(US.uMask, 0); gl.uniform2f(US.uTexel, 1 / SW, 1 / SH);
@@ -2924,13 +2882,18 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
         gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-        gl.useProgram(clothProg); bindCloth(U);
-        gl.bindTexture(gl.TEXTURE_2D, printTex); gl.uniform1i(U.uPrint, 0);
+        gl.useProgram(clothProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        setViewUniforms(U);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, printTex); gl.uniform1i(U.uPrint, 0);
         gl.uniform1f(U.uReady, ready);
         gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
       }
 
-      var raf = 0, last = 0, onScreen = true, lost = false;
+      var raf = 0, last = 0, onScreen = true, lost = false, io = null, ro = null;
       function frame(now) {
         raf = 0; if (lost) return;
         var dt = Math.min((now - last) / 1000, 1 / 30); last = now;
@@ -2941,13 +2904,26 @@
         if (raf || lost || !onScreen || document.hidden) return;
         raf = requestAnimationFrame(function (now) { if (!last || now - last > 250) last = now - 16; frame(now); });
       }
-      canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; giveUp(); });
+      function onResize() { layout(); wake(); }
+      canvas.addEventListener("webglcontextlost", function (e) {
+        e.preventDefault(); lost = true;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        document.removeEventListener("visibilitychange", wake);
+        window.removeEventListener("resize", onResize);
+        if (io) io.disconnect();
+        if (ro) ro.disconnect();
+        giveUp();
+      });
       document.addEventListener("visibilitychange", wake);
       if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; wake(); }).observe(wrap);
+        io = new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; wake(); });
+        io.observe(wrap);
       }
-      if ("ResizeObserver" in window) new ResizeObserver(function () { layout(); wake(); }).observe(wrap);
-      window.addEventListener("resize", function () { layout(); wake(); });
+      if ("ResizeObserver" in window) {
+        ro = new ResizeObserver(onResize);
+        ro.observe(wrap);
+      }
+      window.addEventListener("resize", onResize);
 
       layout();
       var settle = S.damping; S.damping = 1;
