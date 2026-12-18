@@ -122,7 +122,7 @@
   --main-l: 50%;
   --main: var(--main-h) var(--main-s) var(--main-l);
   /* template main secendary color */
-  --main-two-h: 19;
+  --main-two-h: 72;
   --main-two-s: 100%;
   --main-two-l: 50%;
   --main-two: var(--main-two-h) var(--main-two-s) var(--main-two-l);
@@ -6252,7 +6252,7 @@ input:focus-visible {
 
 .header-three-social ul li a:hover {
   background: var(--main-two-600);
-  color: hsl(var(--white));
+  color: #000000;
 }
 
 .header-three-button {
@@ -8765,7 +8765,7 @@ body.tw-magic-cursor #magic-cursor {
 .banner-two-title {
   font-size: 288px;
   line-height: 90%;
-  color: #ff5101;
+  color: #CCFF00;
 }
 
 @media screen and (max-width: 1799px) {
@@ -11406,7 +11406,7 @@ body.tw-magic-cursor #magic-cursor {
   display: none !important;
 }
 
-/* 2. Orange Hover Effect for "VIEW PROJECTS" and Navbar Buttons */
+/* 2. Lime Green (#CCFF00) Hover Effect for "VIEW PROJECTS" and Navbar Buttons */
 .tw-hover-btn {
   position: relative;
   z-index: 1;
@@ -11415,21 +11415,29 @@ body.tw-magic-cursor #magic-cursor {
 }
 
 .tw-hover-btn-circle-dot {
-  background-color: #ff5722 !important;
+  background-color: #CCFF00 !important;
+}
+
+.tw-hover-btn-circle-dot.bg-white {
+  background-color: #ffffff !important;
 }
 
 .tw-hover-btn:hover {
-  background-color: #ff5722 !important;
-  border-color: #ff5722 !important;
-  color: #ffffff !important;
-  box-shadow: 0 8px 25px rgba(255, 87, 34, 0.4);
+  background-color: #CCFF00 !important;
+  border-color: #CCFF00 !important;
+  color: #000000 !important;
+  box-shadow: 0 8px 25px rgba(204, 255, 0, 0.35);
   transform: translateY(-2px);
 }
 
 .tw-hover-btn:hover .tw-hover-btn-circle-dot {
   width: 520px;
   height: 520px;
-  background-color: #ff5722 !important;
+  background-color: #CCFF00 !important;
+}
+
+.tw-hover-btn:hover .tw-hover-btn-circle-dot.bg-white {
+  background-color: #ffffff !important;
 }
 
 /* 3. Header Logo Clean Full Size */

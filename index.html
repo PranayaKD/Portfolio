@@ -123,8 +123,8 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
   <link rel="stylesheet" href="assets/css/aos.css" />
-  <link rel="stylesheet" href="assets/css/bundle.min.css" />
-  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/bundle.min.css?v=2" />
+  <link rel="stylesheet" href="assets/css/main.css?v=2" />
 
   <!-- Clean White Theme Profile Button & Popup Card Styles -->
   <style>
@@ -481,21 +481,21 @@
 
     .btn-offcanvas-cv {
       background-color: #CCFF00 !important;
-      color: #FFFFFF !important;
+      color: #000000 !important;
       font-size: 14px;
       letter-spacing: 0.5px;
       padding: 12px 28px;
       border-radius: 8px;
       text-decoration: none;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 14px rgba(255, 81, 1, 0.35);
+      box-shadow: 0 4px 14px rgba(204, 255, 0, 0.35);
     }
 
     .btn-offcanvas-cv:hover {
-      background-color: #E04800 !important;
-      color: #FFFFFF !important;
+      background-color: #B8E600 !important;
+      color: #000000 !important;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(255, 81, 1, 0.45);
+      box-shadow: 0 6px 18px rgba(204, 255, 0, 0.45);
     }
 
   
@@ -736,7 +736,7 @@
       width: 100%;
       height: 0%;
       background: linear-gradient(to bottom, #CCFF00, #CCFF00);
-      box-shadow: 0 0 12px rgba(255, 81, 1, 0.6);
+      box-shadow: 0 0 12px rgba(204, 255, 0, 0.6);
     }
 
     .experience-thread-orb {
@@ -749,7 +749,7 @@
       background: #CCFF00;
       border: 2px solid #FFFFFF;
       transform: translate(-50%, -50%) rotate(0deg) scale(1);
-      box-shadow: 0 0 16px rgba(255, 81, 1, 0.9);
+      box-shadow: 0 0 16px rgba(204, 255, 0, 0.9);
       will-change: top, transform;
     }
 
@@ -758,7 +758,7 @@
     }
 
     .feature-three-single.is-scroll-active {
-      border-color: rgba(255, 81, 1, 0.45) !important;
+      border-color: rgba(204, 255, 0, 0.45) !important;
     }
 
     /* Nudge Hero left & right cards slightly downward on desktop */
@@ -940,27 +940,62 @@
     :root {
       --main-600: #CCFF00 !important;
       --main-two-600: #CCFF00 !important;
+      --main-two-h: 72 !important;
+      --main-two-s: 100% !important;
+      --main-two-l: 50% !important;
     }
 
     .bg-main-600,
     .bg-main-two-600,
-    .btn-offcanvas-cv {
+    .btn-offcanvas-cv,
+    .footer-three-back-to-top {
       background-color: #CCFF00 !important;
       color: #000000 !important;
+    }
+
+    .tw-hover-btn-circle-dot,
+    .tw-hover-btn:hover .tw-hover-btn-circle-dot,
+    .tw-btn-circle-dot {
+      background-color: #CCFF00 !important;
+    }
+
+    .tw-hover-btn-circle-dot.bg-white,
+    .tw-hover-btn:hover .tw-hover-btn-circle-dot.bg-white {
+      background-color: #FFFFFF !important;
     }
 
     a.tw-hover-btn:hover,
     a.hero-view-btn:hover,
     .tw-hover-btn.bg-black:hover,
     header a.tw-hover-btn:hover,
-    .header-area a.tw-hover-btn:hover {
+    .header-area a.tw-hover-btn:hover,
+    .tw-btn-circle:hover {
       background-color: #CCFF00 !important;
+      border-color: #CCFF00 !important;
+      color: #000000 !important;
+      box-shadow: 0 8px 25px rgba(204, 255, 0, 0.35) !important;
+    }
+
+    .tw-btn-circle:hover .tw-btn-circle-icon,
+    .tw-btn-circle:hover span,
+    .tw-btn-circle:hover i {
       color: #000000 !important;
     }
 
+    button.tw-hover-btn[type="submit"]:hover {
+      background-color: #FFFFFF !important;
+      border-color: #CCFF00 !important;
+      color: #000000 !important;
+      box-shadow: 0 8px 25px rgba(204, 255, 0, 0.35) !important;
+    }
+
+    header .header-three-social ul li a:hover,
     header a[target="_blank"]:hover,
-    .header-area a[target="_blank"]:hover {
+    .header-area a[target="_blank"]:hover,
+    .portfolio-three-list a.hover-bg-main-two-600:hover,
+    .portfolio-three-btn.hover-bg-main-two-600:hover {
       background-color: #CCFF00 !important;
+      border-color: #CCFF00 !important;
       color: #000000 !important;
     }
 
@@ -2348,7 +2383,7 @@
   <script src="assets/js/purecounter.js" defer></script>
   <script src="assets/js/slider-active.js" defer></script>
   <!-- Combined & Minified Custom JS -->
-  <script src="assets/js/bundle.min.js" defer></script>
+  <script src="assets/js/bundle.min.js?v=2" defer></script>
 
   <!-- Interactive Profile Glass Card Script -->
   <script>
