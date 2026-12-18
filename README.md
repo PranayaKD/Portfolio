@@ -1,13 +1,14 @@
 <div align="center">
 
 <!-- 3D Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0B0F,55:1F1F2E,100:FF5101&height=220&section=header&text=Pranaya%20KD&fontSize=68&fontColor=FFFFFF&animation=fadeIn&desc=Python%20and%20Django%20Backend%20Engineer%20%7C%20Portfolio&descSize=18&descAlignY=72&descAlign=50" width="100%" alt="Pranaya KD Portfolio Banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0B0F,55:1F1F2E,100:CCFF00&height=220&section=header&text=Pranaya%20KD&fontSize=68&fontColor=FFFFFF&animation=fadeIn&desc=Python%20and%20Django%20Backend%20Engineer%20%7C%20Portfolio&descSize=18&descAlignY=72&descAlign=50" width="100%" alt="Pranaya KD Portfolio Banner"/>
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Site-pranayakd.in-FF5101?style=for-the-badge&logo=googlechrome&logoColor=white)](https://pranayakd.in/)
+[![Live Portfolio](https://img.shields.io/badge/Live_Site-pranayakd.in-CCFF00?style=for-the-badge&logo=googlechrome&logoColor=000000)](https://pranayakd.in/)
 [![GitHub Repo](https://img.shields.io/badge/Source_Code-PranayaKD%2FPortfolio-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PranayaKD/Portfolio)
 [![GSAP](https://img.shields.io/badge/Animations-GSAP_ScrollTrigger-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com/)
+[![WebGL](https://img.shields.io/badge/Interactive-WebGL_Cloth_Sim-111111?style=for-the-badge&logo=webgl&logoColor=CCFF00)](https://pranayakd.in/#about)
 [![Bootstrap](https://img.shields.io/badge/Layout-Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![Case Studies](https://img.shields.io/badge/Case_Studies-Mermaid_Architecture-FF5101?style=for-the-badge&logo=mermaid&logoColor=white)](https://pranayakd.in/#portfolio)
+[![Case Studies](https://img.shields.io/badge/Case_Studies-Mermaid_Architecture-CCFF00?style=for-the-badge&logo=mermaid&logoColor=000000)](https://pranayakd.in/#portfolio)
 
 <br/>
 
@@ -56,8 +57,9 @@ flowchart TD
     subgraph UI["Interactive Frontend & Motion"]
         Index --> Navbar[iOS Profile Pill & 6-Link Card]
         Index --> Drawer[Ink-Black Off-Canvas Drawer]
+        Index --> Cloth[WebGL Verlet Cloth Simulation in #about]
         Index --> GSAP[GSAP ScrollSmoother + ScrollTrigger]
-        GSAP --> Thread[Scroll-Path Keyframe Thread]
+        GSAP --> Experience[Experience v3: 3D Slabs & Tumbling Cube Spine]
         Index --> Mask[maskRiseUp Text Reveals]
     end
 
@@ -68,11 +70,12 @@ flowchart TD
     end
 ```
 
-- **Interactive Navbar & Profile Card**: Crisp circular avatar pill (`Pranaya KD`) that opens a clean white iOS-style profile card with direct links to LinkedIn, GitHub, Naukri Profile PDF, Instagram, Gmail, and Phone.
-- **Ink-Black Navigation Drawer**: Full-screen `#000000` off-canvas menu with `#FFFFFF` typography, `#FF5101` brand orange hover/CTA accents, and smooth open/close transitions.
-- **Scroll-Driven Motion**: Powered by **GSAP ScrollSmoother** & **ScrollTrigger**, featuring a scrubbed **scroll-path keyframe thread** through Education, Training, and Certifications, plus `maskRiseUp` text reveals.
+- **Interactive Navbar & Profile Card**: Crisp circular avatar pill (`Pranaya KD`) that opens a centered clean white iOS-style profile card with direct links to LinkedIn, GitHub, Naukri Profile PDF, Instagram, Gmail, and Phone.
+- **Ink-Black Navigation Drawer**: Full-screen `#000000` off-canvas menu with `#FFFFFF` typography, `#CCFF00` electric lime accent/CTA highlights with `#000000` contrast text, and smooth open/close transitions.
+- **Interactive WebGL Cloth (`#about`)**: Custom 3-pin Verlet physics cloth canvas rendering Pranaya's About Me portrait with grab-and-tug pointer interaction, realistic creases/shadow, and static image fallback.
+- **Experience v3 3D Slabs (`#experience`)**: Dark `#101010` showcase featuring a `#CCFF00` scroll-scrubbed spine with a tumbling 3D cube marker, hinged planes, CGPA gauges, desktop pointer tilt, and dealt-deck certifications.
 - **Real Live Project Previews**: Showcases **Rentora**, **ShopperMart**, **Trimrr**, and **Cliniq.ai** with real hero screenshots, live Render demo links, and dedicated case-study pages with **Mermaid.js** system architecture diagrams.
-- **Responsive Across Devices**: Mobile-first grid and flex refinements (`< 992px` and `< 576px`) ensuring clean single-column stacking and zero horizontal overflow.
+- **Responsive Across Devices**: Mobile-first grid and flex refinements (`< 992px` and `< 576px`) ensuring clean single-column stacking, centered mobile overlays, and zero horizontal overflow.
 
 ---
 
@@ -81,9 +84,9 @@ flowchart TD
 | Domain | Technology / Library | Role in Portfolio |
 | :--- | :--- | :--- |
 | **Markup & Structure** | **HTML5 (Semantic)** | Accessible, SEO-structured single-page portfolio + 8 case study pages |
-| **Styling & Grid** | **CSS3 + Bootstrap 5** | Responsive layout, custom `#F5F5F5` / `#000000` / `#FF5101` design system |
-| **Typography** | **Phudu & Instrument Sans** | Bold geometric display headings paired with clean readable body copy |
-| **Motion & Scroll** | **GSAP 3 + ScrollSmoother + ScrollTrigger** | Smooth scrolling, pinned `works` title, and scroll-path keyframe orb |
+| **Styling & Grid** | **CSS3 + Bootstrap 5** | Responsive layout, custom `#F5F5F5` / `#101010` / `#CCFF00` design system |
+| **Typography** | **Phudu, Instrument Sans, Familjen Grotesk & Newsreader** | Bold geometric headings, readable body copy, and Experience v3 editorial serif |
+| **3D & Motion** | **WebGL (GLSL) + GSAP 3 + ScrollSmoother + ScrollTrigger** | Interactive Verlet cloth simulation, pinned `works` title, and 3D slab animations |
 | **Diagrams** | **Mermaid.js** | Interactive system architecture flowcharts on project case-study pages |
 | **Icons** | **Phosphor Icons + Devicon** | Crisp UI icons and authentic tech-stack badges |
 | **Hosting** | **GitHub Pages** | Automated CI/CD deployment via GitHub Actions on `main` |

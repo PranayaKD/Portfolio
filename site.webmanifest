@@ -4,7 +4,7 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d0e12",
-  "theme_color": "#ff5101",
+  "theme_color": "#CCFF00",
   "description": "Portfolio of Pranaya Kumar Dash (pranayakd), a Python & Django Backend Developer in Bengaluru, India.",
   "icons": [
     {
