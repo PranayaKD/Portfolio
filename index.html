@@ -2618,10 +2618,10 @@
       if (!gl) { giveUp(); return; }
 
       var S = {
-        size: 0.84, aspect: 1.0, spread: 0.96, pinRoll: 4.5,
+        size: 0.84, aspect: 1.0, spread: 0.96, pinRoll: 0,
         flutter: 0.35, damping: 0.30, stiffness: 0.60, crumple: 0.55,
         grabRadius: 0.14, carryRadius: 0.22, gravity: 2.6,
-        tilt: -8, turn: -10, perspective: 0.45, maxSpeed: 12, steps: 8
+        tilt: -6, turn: 0, perspective: 0.45, maxSpeed: 12, steps: 8
       };
       var NX = 42, NY = 38, N = NX * NY;
       var CH = S.size, CW = S.size * S.aspect;
@@ -2637,8 +2637,9 @@
         var w = Math.max(1, rect.width), h = Math.max(1, rect.height);
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         view.w = w; view.h = h; view.aspect = w / h;
-        view.cy = 0.5;
         view.zoom = Math.min(1, 0.92 * view.aspect / (CW * 1.1));
+        var topQ = 0.5 * CH, topZ = st * topQ, topY = ct * topQ;
+        view.cy = topY * (CAM / Math.max(CAM - topZ, 1e-3)) * view.zoom + 0.015;
         var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
         if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; resizeShadow(); }
       }
@@ -2663,7 +2664,7 @@
       var pins = [
         { k: PIN_L, x: -half * Math.cos(roll), y: top + half * Math.sin(roll), z: 0 },
         { k: PIN_M, x: 0, y: top, z: 0 },
-        { k: PIN_R, x:  half * Math.cos(roll), y: top - half * Math.sin(roll), z: 0 }
+        { k: PIN_R, x:  half * Math.cos(roll) + 0.05 * CW, y: top - half * Math.sin(roll), z: 0 }
       ];
       invMass[PIN_L] = 0; invMass[PIN_M] = 0; invMass[PIN_R] = 0;
 
@@ -2686,9 +2687,9 @@
 
       var reachL = new Float32Array(N), reachM = new Float32Array(N), reachR = new Float32Array(N);
       for (k = 0; k < N; k++) {
-        reachL[k] = 1.02 * Math.hypot(flat[k * 2] - flat[PIN_L * 2], flat[k * 2 + 1] - flat[PIN_L * 2 + 1]);
-        reachM[k] = 1.02 * Math.hypot(flat[k * 2] - flat[PIN_M * 2], flat[k * 2 + 1] - flat[PIN_M * 2 + 1]);
-        reachR[k] = 1.02 * Math.hypot(flat[k * 2] - flat[PIN_R * 2], flat[k * 2 + 1] - flat[PIN_R * 2 + 1]);
+        reachL[k] = 1.06 * Math.hypot(flat[k * 2] - flat[PIN_L * 2], flat[k * 2 + 1] - flat[PIN_L * 2 + 1]);
+        reachM[k] = 1.08 * Math.hypot(flat[k * 2] - flat[PIN_M * 2], flat[k * 2 + 1] - flat[PIN_M * 2 + 1]);
+        reachR[k] = 1.06 * Math.hypot(flat[k * 2] - flat[PIN_R * 2], flat[k * 2 + 1] - flat[PIN_R * 2 + 1]);
       }
       for (k = 0; k < N; k++) {
         var v0 = (k / NX | 0) / (NY - 1), draw0 = S.spread + (1 - S.spread) * (1 - v0) * (1 - v0);
@@ -2697,7 +2698,7 @@
         pos[k * 3 + 1] = top - x0 * Math.sin(roll) + y0 * Math.cos(roll);
         pos[k * 3 + 2] = rest[k * 3 + 2];
       }
-      for (var p = 0; p < 2; p++) { var q = pins[p]; pos[q.k * 3] = q.x; pos[q.k * 3 + 1] = q.y; pos[q.k * 3 + 2] = q.z; }
+      for (var p = 0; p < pins.length; p++) { var q = pins[p]; pos[q.k * 3] = q.x; pos[q.k * 3 + 1] = q.y; pos[q.k * 3 + 2] = q.z; }
       prev.set(pos);
 
       function tether(k, pin, reach) {
