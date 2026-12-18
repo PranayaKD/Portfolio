@@ -31,7 +31,7 @@
   <link rel="icon" href="https://pranayakd.in/assets/images/logo/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="https://pranayakd.in/assets/images/logo/favicon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#ff5101" />
+  <meta name="theme-color" content="#CCFF00" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -444,7 +444,7 @@
     .tw-main-menu-mobile ul li a.color-active,
     .tw-main-menu-mobile ul li a:hover span,
     .tw-main-menu-mobile ul li.active > a {
-      color: #FF5101 !important;
+      color: #CCFF00 !important;
     }
 
     .twoffcanvas__contact-info h5,
@@ -460,8 +460,8 @@
     }
 
     .twoffcanvas__social .social-icon a:hover {
-      background: #FF5101 !important;
-      border-color: #FF5101 !important;
+      background: #CCFF00 !important;
+      border-color: #CCFF00 !important;
       color: #FFFFFF !important;
     }
 
@@ -480,7 +480,7 @@
     }
 
     .btn-offcanvas-cv {
-      background-color: #FF5101 !important;
+      background-color: #CCFF00 !important;
       color: #FFFFFF !important;
       font-size: 14px;
       letter-spacing: 0.5px;
@@ -551,7 +551,7 @@
     }
 
     .about-tech-highlight {
-      color: #FF5101;
+      color: #CCFF00;
       font-weight: 700;
     }
 
@@ -735,7 +735,7 @@
     .experience-thread-fill {
       width: 100%;
       height: 0%;
-      background: linear-gradient(to bottom, #FF5101, #FF8A4C);
+      background: linear-gradient(to bottom, #CCFF00, #CCFF00);
       box-shadow: 0 0 12px rgba(255, 81, 1, 0.6);
     }
 
@@ -746,7 +746,7 @@
       width: 14px;
       height: 14px;
       border-radius: 4px;
-      background: #FF5101;
+      background: #CCFF00;
       border: 2px solid #FFFFFF;
       transform: translate(-50%, -50%) rotate(0deg) scale(1);
       box-shadow: 0 0 16px rgba(255, 81, 1, 0.9);
@@ -788,8 +788,12 @@
 
     @media (max-width: 575px) {
       .profile-glass-card {
+        position: fixed !important;
+        top: 76px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
         width: calc(100vw - 24px) !important;
-        left: 0 !important;
+        max-width: 380px !important;
         padding: 16px !important;
       }
 
@@ -802,6 +806,145 @@
       }
     }
 
+    /* Interactive WebGL Cloth in #about */
+    .about-cloth-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      min-height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+    }
+
+    .about-cloth-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: pan-y;
+      outline: none;
+    }
+
+    .about-cloth-canvas.is-over { cursor: grab; }
+    .about-cloth-canvas.is-held { cursor: grabbing; }
+
+    .about-cloth-still {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .about-cloth-wrap.no-cloth .about-cloth-still { display: block; }
+    .about-cloth-wrap.no-cloth .about-cloth-canvas { display: none; }
+
+    .about-cloth-hint {
+      margin-top: 28px;
+      font-size: clamp(32px, 3.6vw, 52px);
+      font-weight: 500;
+      line-height: 0.99;
+      letter-spacing: -0.05em;
+      color: #000000;
+      user-select: none;
+    }
+
+    .about-cloth-hint span {
+      display: block;
+    }
+
+    .about-cloth-hint .soft {
+      display: inline-block;
+      margin-top: 6px;
+      background: #CCFF00;
+      color: #000000;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    /* Editorial About Me Typography */
+    .about-lead-text {
+      font-size: clamp(1.22rem, 1.55vw, 1.5rem);
+      line-height: 1.48;
+      letter-spacing: -0.02em;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .about-tech-highlight {
+      background: #CCFF00;
+      color: #000000;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .about-body-text {
+      font-size: 1rem;
+      line-height: 1.68;
+      color: #374151;
+    }
+
+    .about-systems-list {
+      border-top: 1px solid #E5E7EB;
+      padding-left: 0;
+      margin-left: 0;
+    }
+
+    .about-system-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px 20px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid #E5E7EB;
+      background: transparent;
+      border-radius: 0;
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: #374151;
+      transition: border-color 0.25s ease;
+    }
+
+    .about-system-item:hover {
+      border-bottom-color: #111827;
+    }
+
+    @media (max-width: 575px) {
+      .about-system-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .about-project-name {
+      font-family: var(--heading-font);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #000000;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .about-system-item code {
+      font-size: 0.84em;
+      background: #F3F4F6;
+      color: #111827;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    :root {
+      --main-600: #CCFF00 !important;
+    }
+
+    .bg-main-600 {
+      background-color: #CCFF00 !important;
+      color: #000000 !important;
+    }
   </style>
 </head>
 
@@ -1282,61 +1425,35 @@
               </div>
               <div class="row">
                 <div class="col-xl-6">
-                  <div class="about-three-thumb w-100 tw-clip-anim tw-rounded-lg" data-aos="fade-up"
-                    data-aos-duration="1000" data-aos-delay="200">
-                    <img class="tw-anim-img w-100 tw-rounded-lg" data-animate="true" src="images/background.webp"
+                  <div class="about-three-thumb about-cloth-wrap w-100 tw-rounded-lg" id="aboutClothWrap">
+                    <canvas class="about-cloth-canvas" id="aboutClothCanvas" role="img"
+                      aria-label="Interactive 3D backend architecture cloth. Grab and tug it."></canvas>
+                    <img class="about-cloth-still" src="images/background.webp"
                       alt="Pranaya Kumar Dash working on backend systems" loading="lazy" decoding="async" />
                   </div>
                 </div>
                 <div class="col-xl-6">
                   <div class="about-three-right">
                     <div class="about-copy-wrap">
-                      <div class="mask-rise-box tw-mb-6">
+                      <div class="mask-rise-box tw-mb-5">
                         <p class="about-lead-text mask-rise-item" style="--rise-delay: 0.05s;">
-                          Hi, I'm <strong class="text-black fw-bold">Pranaya Kumar Dash</strong>. A Backend Engineer who builds reliable web services and APIs using <span class="about-tech-highlight">Python, Django, DRF, PostgreSQL, and Redis</span>.
+                          Hi, I'm <strong class="text-black fw-bold">Pranaya Kumar Dash</strong>. A Backend Engineer with <strong class="text-black fw-semibold">1+ year of experience</strong> building reliable web services and APIs using <span class="about-tech-highlight">Python, Django, DRF, PostgreSQL, and Redis</span>.
+                        </p>
+                      </div>
+                      <div class="mask-rise-box tw-mb-5">
+                        <p class="about-body-text mask-rise-item" style="--rise-delay: 0.15s;">
+                          I focus on designing for failure modes, concurrency, and clean data flow — from database-level locking and atomic transactions to high-velocity caching and asynchronous Celery workers.
                         </p>
                       </div>
                       <div class="mask-rise-box tw-mb-6">
-                        <p class="about-body-text mask-rise-item" style="--rise-delay: 0.15s;">
-                          I believe backend engineering isn't just about returning JSON—it's about designing for failure modes, concurrency, and clean data flow. Over the past year, I've designed and shipped complete systems from scratch:
-                        </p>
-                      </div>
-                      <ul class="about-systems-list list-unstyled tw-mb-6">
-                        <li class="mask-rise-box tw-mb-4">
-                          <div class="about-system-item mask-rise-item" style="--rise-delay: 0.25s;">
-                            <strong class="about-project-name">Rentora:</strong> Prevented double-booking race conditions using database-level pessimistic locking (<code>select_for_update</code>), custom time-slot overlap filters, and automated surge pricing models.
-                          </div>
-                        </li>
-                        <li class="mask-rise-box tw-mb-4">
-                          <div class="about-system-item mask-rise-item" style="--rise-delay: 0.35s;">
-                            <strong class="about-project-name">Trimrr:</strong> Streamlined high-velocity URL redirection by resolving links in-memory via Redis and offloading asynchronous click telemetry to Celery background workers.
-                          </div>
-                        </li>
-                        <li class="mask-rise-box tw-mb-4">
-                          <div class="about-system-item mask-rise-item" style="--rise-delay: 0.45s;">
-                            <strong class="about-project-name">ShopperMart:</strong> Built atomic checkout flows wrapped in database transactions, with inventory locks, cryptographic webhook verification (<code>HMAC-SHA256</code>), and guest-to-user session cart migrations.
-                          </div>
-                        </li>
-                      </ul>
-                      <div class="mask-rise-box tw-mb-8">
-                        <p class="about-body-text mask-rise-item" style="--rise-delay: 0.55s;">
+                        <p class="about-body-text mask-rise-item" style="--rise-delay: 0.25s;">
                           I write clean, test-covered Python and SQL with a strong focus on query optimization, secure API contracts, and solid relational modeling.
                         </p>
                       </div>
                     </div>
-                    <div class="about-three-counter d-inline-block">
-                      <div class="tw-hover-btn-wrapper d-inline-block">
-                        <a class="tw-btn-circle tw-hover-btn-item tw-hover-btn lh-1 d-inline-flex justify-content-center align-items-center rounded-circle position-relative overflow-hidden border border-1 border-neutral-200"
-                          style="width: 195px; height: 195px; padding: 20px;" href="#about">
-                          <span class="d-flex flex-column justify-content-center align-items-center">
-                            <span class="tw-btn-circle-icon text-heading tw-transition-3 font-heading fw-bold tw-mb-2"
-                              style="font-size: 2.6rem; line-height: 1;">1+</span>
-                            <span class="text-heading fw-bold text-center tw-transition-3 fw-medium"
-                              style="font-size: 1.1rem; line-height: 1.35;">Year of<br>Building Projects</span>
-                          </span>
-                          <i class="tw-btn-circle-dot bg-main-two-600"></i>
-                        </a>
-                      </div>
+                    <div class="about-cloth-hint" aria-hidden="true">
+                      <span>Grab me</span>
+                      <span class="soft">I dare you</span>
                     </div>
                   </div>
                 </div>
@@ -2443,9 +2560,9 @@
           tl.to(threadFill, { height: "100%", ease: "none" }, 0)
             .to(threadOrb, {
               keyframes: [
-                { top: "0%", rotation: 0, scale: 1, backgroundColor: "#FF5101" },
-                { top: "33%", rotation: 90, scale: 1.25, backgroundColor: "#FF8A4C" },
-                { top: "66%", rotation: 180, scale: 1.15, backgroundColor: "#FF5101" },
+                { top: "0%", rotation: 0, scale: 1, backgroundColor: "#CCFF00" },
+                { top: "33%", rotation: 90, scale: 1.25, backgroundColor: "#CCFF00" },
+                { top: "66%", rotation: 180, scale: 1.15, backgroundColor: "#CCFF00" },
                 { top: "100%", rotation: 360, scale: 1.3, backgroundColor: "#FFFFFF" }
               ],
               ease: "none"
@@ -2463,6 +2580,370 @@
         });
       }
     });
+  </script>
+  <script>
+    (function () {
+      "use strict";
+      var wrap = document.getElementById("aboutClothWrap");
+      var canvas = document.getElementById("aboutClothCanvas");
+      if (!wrap || !canvas) return;
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function giveUp() { wrap.classList.add("no-cloth"); }
+      var gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+      if (!gl) { giveUp(); return; }
+
+      var S = {
+        size: 0.84, aspect: 1.0, spread: 0.96, pinRoll: 4.5,
+        flutter: 0.35, damping: 0.30, stiffness: 0.60, crumple: 0.55,
+        grabRadius: 0.14, carryRadius: 0.22, gravity: 2.6,
+        tilt: -8, turn: -10, perspective: 0.45, maxSpeed: 12, steps: 8
+      };
+      var NX = 42, NY = 38, N = NX * NY;
+      var CH = S.size, CW = S.size * S.aspect;
+
+      var t = S.tilt * Math.PI / 180, r = S.turn * Math.PI / 180;
+      var ct = Math.cos(t), st = Math.sin(t), cr = Math.cos(r), sr = Math.sin(r);
+      var R = [cr, 0, sr, st * sr, ct, -st * cr, -ct * sr, st, ct * cr];
+      var CAM = Math.exp(Math.log(18) * (1 - S.perspective) + Math.log(1.7) * S.perspective);
+      var view = { cx: 0.5, cy: 0.5, zoom: 1, aspect: 1, w: 1, h: 1 };
+
+      function layout() {
+        var rect = wrap.getBoundingClientRect();
+        var w = Math.max(1, rect.width), h = Math.max(1, rect.height);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        view.w = w; view.h = h; view.aspect = w / h;
+        view.cy = 0.5;
+        view.zoom = Math.min(1, 0.92 * view.aspect / (CW * 1.1));
+        var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+        if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; resizeShadow(); }
+      }
+
+      var pos = new Float32Array(N * 3), prev = new Float32Array(N * 3), nor = new Float32Array(N * 3);
+      var flat = new Float32Array(N * 2), carry = new Float32Array(N), invMass = new Float32Array(N), scr = new Float32Array(N * 3);
+      function ridge(x) { var v = Math.sin(x); return Math.sqrt(v * v + 0.03) - 0.64; }
+      function crease(u, v) {
+        var h = ridge(2.7 * u + 2.9 * v + 0.7) + 0.8 * ridge(-2.6 * u + 3.3 * v + 2.1)
+              + 0.5 * Math.sin(4.9 * u - 1.4 * v + 2.2) + 0.55 * ridge(1.1 * u + 6.4 * v + 1.3);
+        return S.crumple * 0.045 * CH * h;
+      }
+      var rest = new Float32Array(N * 3);
+      for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) {
+        var k = j * NX + i, u = i / (NX - 1), v = j / (NY - 1);
+        flat[k * 2] = (u - 0.5) * CW; flat[k * 2 + 1] = (v - 0.5) * CH;
+        rest[k * 3] = flat[k * 2]; rest[k * 3 + 1] = flat[k * 2 + 1]; rest[k * 3 + 2] = crease(u, v);
+        invMass[k] = 1;
+      }
+      var PIN_L = (NY - 1) * NX, PIN_M = (NY - 1) * NX + (NX >> 1), PIN_R = N - 1, roll = S.pinRoll * Math.PI / 180;
+      var half = 0.5 * CW * S.spread, top = 0.5 * CH;
+      var pins = [
+        { k: PIN_L, x: -half * Math.cos(roll), y: top + half * Math.sin(roll), z: 0 },
+        { k: PIN_M, x: 0, y: top, z: 0 },
+        { k: PIN_R, x:  half * Math.cos(roll), y: top - half * Math.sin(roll), z: 0 }
+      ];
+      invMass[PIN_L] = 0; invMass[PIN_M] = 0; invMass[PIN_R] = 0;
+
+      var cA = [], cB = [], cL = [], cK = [];
+      function link(a, b, stiff) {
+        var dx = rest[a * 3] - rest[b * 3], dy = rest[a * 3 + 1] - rest[b * 3 + 1], dz = rest[a * 3 + 2] - rest[b * 3 + 2];
+        cA.push(a); cB.push(b); cL.push(Math.sqrt(dx * dx + dy * dy + dz * dz)); cK.push(stiff);
+      }
+      var bend = 0.02 + (0.60 - 0.02) * S.stiffness;
+      for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) {
+        k = j * NX + i;
+        if (i + 1 < NX) link(k, k + 1, 1);
+        if (j + 1 < NY) link(k, k + NX, 1);
+        if (i + 1 < NX && j + 1 < NY) { link(k, k + NX + 1, 0.5); link(k + 1, k + NX, 0.5); }
+        if (i + 2 < NX) link(k, k + 2, bend);
+        if (j + 2 < NY) link(k, k + 2 * NX, bend);
+      }
+      var CN = cA.length;
+      cA = Int32Array.from(cA); cB = Int32Array.from(cB); cL = Float32Array.from(cL); cK = Float32Array.from(cK);
+
+      var reachL = new Float32Array(N), reachM = new Float32Array(N), reachR = new Float32Array(N);
+      for (k = 0; k < N; k++) {
+        reachL[k] = 1.02 * Math.hypot(flat[k * 2] - flat[PIN_L * 2], flat[k * 2 + 1] - flat[PIN_L * 2 + 1]);
+        reachM[k] = 1.02 * Math.hypot(flat[k * 2] - flat[PIN_M * 2], flat[k * 2 + 1] - flat[PIN_M * 2 + 1]);
+        reachR[k] = 1.02 * Math.hypot(flat[k * 2] - flat[PIN_R * 2], flat[k * 2 + 1] - flat[PIN_R * 2 + 1]);
+      }
+      for (k = 0; k < N; k++) {
+        var v0 = (k / NX | 0) / (NY - 1), draw0 = S.spread + (1 - S.spread) * (1 - v0) * (1 - v0);
+        var x0 = rest[k * 3] * draw0, y0 = rest[k * 3 + 1] - top;
+        pos[k * 3] = x0 * Math.cos(roll) + y0 * Math.sin(roll);
+        pos[k * 3 + 1] = top - x0 * Math.sin(roll) + y0 * Math.cos(roll);
+        pos[k * 3 + 2] = rest[k * 3 + 2];
+      }
+      for (var p = 0; p < 2; p++) { var q = pins[p]; pos[q.k * 3] = q.x; pos[q.k * 3 + 1] = q.y; pos[q.k * 3 + 2] = q.z; }
+      prev.set(pos);
+
+      function tether(k, pin, reach) {
+        var dx = pos[k * 3] - pin.x, dy = pos[k * 3 + 1] - pin.y, dz = pos[k * 3 + 2] - pin.z;
+        var l = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (l > reach) { var s = reach / l; pos[k * 3] = pin.x + dx * s; pos[k * 3 + 1] = pin.y + dy * s; pos[k * 3 + 2] = pin.z + dz * s; }
+      }
+
+      var pointer = { x: 0, y: 0, down: false, id: -1 }, grab = { on: false, k: -1, depth: 0, ox: 0, oy: 0 }, target = [0, 0, 0];
+      function toScreen(cx, cy) {
+        var rect = canvas.getBoundingClientRect();
+        pointer.x = ((cx - rect.left) / rect.width - view.cx) * view.aspect / view.zoom;
+        pointer.y = (view.cy - (cy - rect.top) / rect.height) / view.zoom;
+      }
+      function project() {
+        for (var k = 0; k < N; k++) {
+          var x = pos[k * 3], y = pos[k * 3 + 1], z = pos[k * 3 + 2];
+          var qz = R[6] * x + R[7] * y + R[8] * z, pr = CAM / Math.max(CAM - qz, 1e-3);
+          scr[k * 3] = (R[0] * x + R[1] * y + R[2] * z) * pr;
+          scr[k * 3 + 1] = (R[3] * x + R[4] * y + R[5] * z) * pr;
+          scr[k * 3 + 2] = qz;
+        }
+      }
+      function pick() {
+        project();
+        var best = 1e9, found = -1, radius = S.grabRadius / view.zoom;
+        for (var k = 0; k < N; k++) {
+          var d = Math.hypot(scr[k * 3] - pointer.x, scr[k * 3 + 1] - pointer.y), score = d - 0.08 * scr[k * 3 + 2];
+          if (d < radius && score < best) { best = score; found = k; }
+        }
+        return found;
+      }
+      function startGrab() {
+        var k = pick(); if (k < 0) return false;
+        grab.on = true; grab.k = k; grab.depth = scr[k * 3 + 2];
+        var back = (CAM - grab.depth) / CAM;
+        grab.ox = scr[k * 3] * back - pointer.x * back; grab.oy = scr[k * 3 + 1] * back - pointer.y * back;
+        var gx = flat[k * 2], gy = flat[k * 2 + 1], reach = S.carryRadius * CH;
+        for (var n = 0; n < N; n++) {
+          var d = Math.hypot(flat[n * 2] - gx, flat[n * 2 + 1] - gy) / reach;
+          carry[n] = d >= 1 || invMass[n] === 0 ? 0 : (1 - d * d) * (1 - d * d);
+        }
+        carry[k] = 1; canvas.classList.add("is-held"); return true;
+      }
+      function endGrab() { grab.on = false; pointer.down = false; canvas.classList.remove("is-held"); }
+      function aim() {
+        var back = (CAM - grab.depth) / CAM;
+        var vx = pointer.x * back + grab.ox, vy = pointer.y * back + grab.oy, vz = grab.depth;
+        target[0] = R[0] * vx + R[3] * vy + R[6] * vz;
+        target[1] = R[1] * vx + R[4] * vy + R[7] * vz;
+        target[2] = R[2] * vx + R[5] * vy + R[8] * vz;
+        var reaches = [reachL, reachM, reachR];
+        for (var p = 0; p < pins.length; p++) {
+          var pin = pins[p], reach = reaches[p][grab.k];
+          var dx = target[0] - pin.x, dy = target[1] - pin.y, dz = target[2] - pin.z, l = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          if (l > reach) { var s = reach / l; target[0] = pin.x + dx * s; target[1] = pin.y + dy * s; target[2] = pin.z + dz * s; }
+        }
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        toScreen(e.clientX, e.clientY); pointer.down = true; pointer.id = e.pointerId;
+        if (startGrab()) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); wake(); }
+      });
+      canvas.addEventListener("pointermove", function (e) {
+        toScreen(e.clientX, e.clientY);
+        if (grab.on) { if (e.pointerId === pointer.id) wake(); return; }
+        if (e.pointerType === "mouse") canvas.classList.toggle("is-over", pick() >= 0);
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (type) {
+        canvas.addEventListener(type, function (e) { if (e.pointerId === pointer.id || !grab.on) endGrab(); });
+      });
+      canvas.addEventListener("pointerleave", function () { if (!grab.on) canvas.classList.remove("is-over"); });
+
+      var clock = 0, sweep = false;
+      function step(h) {
+        clock += h; var T = clock, k, n;
+        var damp = Math.exp(-(0.15 + (6 - 0.15) * S.damping) * h);
+        var gust = 0.6 + 0.4 * Math.sin(0.37 * T) * Math.sin(0.23 * T + 1.0);
+        var wind = (reduced.matches ? 0 : S.flutter) * 2.4 * gust;
+        var hh = h * h, maxMove = S.maxSpeed * h;
+        if (grab.on) {
+          aim(); var gk = grab.k;
+          var ddx = target[0] - pos[gk * 3], ddy = target[1] - pos[gk * 3 + 1], ddz = target[2] - pos[gk * 3 + 2];
+        }
+        for (k = 0; k < N; k++) {
+          if (invMass[k] === 0) continue;
+          var a = k * 3, x = pos[a], y = pos[a + 1], z = pos[a + 2], w = grab.on ? carry[k] : 0;
+          if (w >= 0.98) { prev[a] = x; prev[a + 1] = y; prev[a + 2] = z; pos[a] = x + ddx; pos[a + 1] = y + ddy; pos[a + 2] = z + ddz; continue; }
+          var u = (k % NX) / (NX - 1), v = (k / NX | 0) / (NY - 1);
+          var s1 = Math.sin(9.1 * u - 3.7 * v + 3.1 * T), s2 = Math.sin(6.3 * u + 7.9 * v - 2.3 * T + 1.3);
+          var ax = wind * 0.25 * Math.sin(3.3 * v + 1.1 * T + u), ay = wind * 0.1 * s2 - S.gravity, az = wind * (0.45 * s1 + 0.35 * s2);
+          if (w > 0) { x += w * ddx; y += w * ddy; z += w * ddz; }
+          var vx = (x - prev[a]) * damp + ax * hh, vy = (y - prev[a + 1]) * damp + ay * hh, vz = (z - prev[a + 2]) * damp + az * hh;
+          if (w > 0) { vx -= w * ddx * damp; vy -= w * ddy * damp; vz -= w * ddz * damp; }
+          var sp = Math.sqrt(vx * vx + vy * vy + vz * vz);
+          if (sp > maxMove) { sp = maxMove / sp; vx *= sp; vy *= sp; vz *= sp; }
+          prev[a] = x; prev[a + 1] = y; prev[a + 2] = z; pos[a] = x + vx; pos[a + 1] = y + vy; pos[a + 2] = z + vz;
+        }
+        sweep = !sweep;
+        for (var c = 0; c < CN; c++) {
+          n = sweep ? CN - 1 - c : c;
+          var i0 = cA[n], i1 = cB[n], w0 = invMass[i0], w1 = invMass[i1];
+          if (grab.on) { if (carry[i0] >= 0.98) w0 = 0; if (carry[i1] >= 0.98) w1 = 0; }
+          var ws = w0 + w1; if (ws === 0) continue;
+          var p0 = i0 * 3, p1 = i1 * 3, dx = pos[p0] - pos[p1], dy = pos[p0 + 1] - pos[p1 + 1], dz = pos[p0 + 2] - pos[p1 + 2];
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz); if (len < 1e-9) continue;
+          var f = cK[n] * (len - cL[n]) / (len * ws);
+          pos[p0] -= dx * f * w0; pos[p0 + 1] -= dy * f * w0; pos[p0 + 2] -= dz * f * w0;
+          pos[p1] += dx * f * w1; pos[p1 + 1] += dy * f * w1; pos[p1 + 2] += dz * f * w1;
+        }
+        for (k = 0; k < N; k++) { if (invMass[k] !== 0) { tether(k, pins[0], reachL[k]); tether(k, pins[1], reachM[k]); tether(k, pins[2], reachR[k]); } }
+      }
+
+      function normals() {
+        for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) {
+          var k = j * NX + i;
+          var l = (i > 0 ? k - 1 : k) * 3, rr = (i < NX - 1 ? k + 1 : k) * 3, d = (j > 0 ? k - NX : k) * 3, u = (j < NY - 1 ? k + NX : k) * 3;
+          var ax = pos[rr] - pos[l], ay = pos[rr + 1] - pos[l + 1], az = pos[rr + 2] - pos[l + 2];
+          var bx = pos[u] - pos[d], by = pos[u + 1] - pos[d + 1], bz = pos[u + 2] - pos[d + 2];
+          var nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+          var m = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
+          nor[k * 3] = nx * m; nor[k * 3 + 1] = ny * m; nor[k * 3 + 2] = nz * m;
+        }
+      }
+
+      function shader(type, source) {
+        var s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      function program(vs, fs, attribs) {
+        var p = gl.createProgram();
+        gl.attachShader(p, shader(gl.VERTEX_SHADER, vs)); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+        attribs.forEach(function (name, at) { gl.bindAttribLocation(p, at, name); });
+        gl.linkProgram(p); return p;
+      }
+      function uniforms(p, names) { var o = {}; names.forEach(function (n) { o[n] = gl.getUniformLocation(p, n); }); return o; }
+
+      var CLOTH_VS = "attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv; uniform mat3 uR; uniform float uCam; uniform vec4 uView; uniform float uAspect; varying vec3 vNor; varying vec2 vUv; varying vec3 vPos; void main(){ vec3 q = uR * aPos; float p = uCam / max(uCam - q.z, 1e-3); vec2 s = q.xy * p * uView.z; vNor = uR * aNor; vUv = aUv; vPos = q; gl_Position = vec4(2.0 * (uView.x + s.x / uAspect) - 1.0, 1.0 - 2.0 * (uView.y - s.y), -q.z * uView.w, 1.0); }";
+      var CLOTH_FS = "precision highp float; uniform sampler2D uPrint; uniform float uCam; uniform float uReady; varying vec3 vNor; varying vec2 vUv; varying vec3 vPos; void main(){ vec3 n = normalize(vNor); if (n.z < 0.0) n = -n; vec3 V = normalize(vec3(0.0, 0.0, uCam) - vPos); vec3 Rf = reflect(-V, n); vec3 KEY = normalize(vec3(-0.42, 0.45, 0.79)); float nl = max(dot(n, KEY), 0.0); vec3 print = pow(texture2D(uPrint, vUv).rgb, vec3(2.2)); print = mix(vec3(0.05, 0.05, 0.07), print, uReady); float shade = 0.50 + 0.65 * nl + 0.08 * n.y; float key = pow(max(dot(Rf, KEY), 0.0), 24.0); vec3 colour = print * shade + vec3(1.0, 0.45, 0.2) * 0.22 * key; gl_FragColor = vec4(pow(clamp(colour, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0); }";
+      var MASK_FS = "precision mediump float; void main(){ gl_FragColor = vec4(1.0); }";
+      var QUAD_VS = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
+      var SHADOW_FS = "precision mediump float; uniform sampler2D uMask; uniform vec2 uTexel; uniform vec2 uShift; uniform float uBlur; uniform float uDark; varying vec2 vUv; void main(){ vec2 uv = vUv - uShift; float a = 0.0; float total = 0.0; for (int j = -3; j <= 3; j++) for (int i = -3; i <= 3; i++) { vec2 o = vec2(float(i), float(j)); float w = exp(-dot(o, o) / 6.0); a += w * texture2D(uMask, uv + o * uTexel * uBlur).r; total += w; } a = uDark * a / total; gl_FragColor = vec4(vec3(0.07, 0.07, 0.12) * a, a); }";
+
+      var clothProg = program(CLOTH_VS, CLOTH_FS, ["aPos", "aNor", "aUv"]);
+      var maskProg = program(CLOTH_VS, MASK_FS, ["aPos", "aNor", "aUv"]);
+      var shadowProg = program(QUAD_VS, SHADOW_FS, ["aPos"]);
+      var U = uniforms(clothProg, ["uR", "uCam", "uView", "uAspect", "uPrint", "uReady"]);
+      var UM = uniforms(maskProg, ["uR", "uCam", "uView", "uAspect"]);
+      var US = uniforms(shadowProg, ["uMask", "uTexel", "uShift", "uBlur", "uDark"]);
+
+      var uvs = new Float32Array(N * 2);
+      for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) { uvs[(j * NX + i) * 2] = i / (NX - 1); uvs[(j * NX + i) * 2 + 1] = 1 - j / (NY - 1); }
+      var index = new Uint16Array((NX - 1) * (NY - 1) * 6), at = 0;
+      for (j = 0; j < NY - 1; j++) for (i = 0; i < NX - 1; i++) {
+        k = j * NX + i; index[at++] = k; index[at++] = k + 1; index[at++] = k + NX;
+        index[at++] = k + 1; index[at++] = k + NX + 1; index[at++] = k + NX;
+      }
+      var posBuf = gl.createBuffer(), norBuf = gl.createBuffer(), uvBuf = gl.createBuffer(), idxBuf = gl.createBuffer(), quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+      var printTex = gl.createTexture(), ready = 0;
+      gl.bindTexture(gl.TEXTURE_2D, printTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([15, 15, 20, 255]));
+      var image = new Image();
+      image.onload = function () {
+        gl.bindTexture(gl.TEXTURE_2D, printTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        ready = 1; draw(); wake();
+      };
+      image.onerror = giveUp;
+      image.src = "images/background.webp";
+
+      var shadowTex = gl.createTexture(), shadowFbo = gl.createFramebuffer(), SW = 2, SH = 2;
+      function resizeShadow() {
+        SW = Math.max(2, Math.round(canvas.width / 8)); SH = Math.max(2, Math.round(canvas.height / 8));
+        gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SW, SH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, shadowTex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+
+      function bindCloth(u) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        gl.uniformMatrix3fv(u.uR, false, [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]);
+        gl.uniform1f(u.uCam, CAM); gl.uniform1f(u.uAspect, view.aspect);
+        gl.uniform4f(u.uView, view.cx, view.cy, view.zoom, 0.5);
+      }
+
+      function draw() {
+        normals();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, norBuf); gl.bufferData(gl.ARRAY_BUFFER, nor, gl.DYNAMIC_DRAW);
+        gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo); gl.viewport(0, 0, SW, SH);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(maskProg); bindCloth(UM);
+        gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.useProgram(shadowProg); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+        gl.uniform1i(US.uMask, 0); gl.uniform2f(US.uTexel, 1 / SW, 1 / SH);
+        gl.uniform2f(US.uShift, -0.012 * view.zoom / view.aspect, -0.045 * view.zoom);
+        gl.uniform1f(US.uBlur, 0.9 + 1.5 * view.zoom * view.h / 724); gl.uniform1f(US.uDark, 0.28);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+        gl.useProgram(clothProg); bindCloth(U);
+        gl.bindTexture(gl.TEXTURE_2D, printTex); gl.uniform1i(U.uPrint, 0);
+        gl.uniform1f(U.uReady, ready);
+        gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+      }
+
+      var raf = 0, last = 0, onScreen = true, lost = false;
+      function frame(now) {
+        raf = 0; if (lost) return;
+        var dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+        if (dt > 0) { var h = dt / S.steps; for (var s = 0; s < S.steps; s++) step(h); }
+        draw(); wake();
+      }
+      function wake() {
+        if (raf || lost || !onScreen || document.hidden) return;
+        raf = requestAnimationFrame(function (now) { if (!last || now - last > 250) last = now - 16; frame(now); });
+      }
+      canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; giveUp(); });
+      document.addEventListener("visibilitychange", wake);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; wake(); }).observe(wrap);
+      }
+      if ("ResizeObserver" in window) new ResizeObserver(function () { layout(); wake(); }).observe(wrap);
+      window.addEventListener("resize", function () { layout(); wake(); });
+
+      layout();
+      var settle = S.damping; S.damping = 1;
+      for (var warm = 0; warm < 320; warm++) step(1 / 240);
+      S.damping = settle;
+      wake();
+    })();
+  </script>
+  <script>
+    (function () {
+      function resetViewCursor() {
+        var ball = document.getElementById('ball');
+        if (!ball || !ball.querySelector('.ball-view')) return;
+        ball.querySelectorAll('.ball-view').forEach(function (el) { el.remove(); });
+        ball.classList.remove('with-blur');
+        if (window.gsap) {
+          gsap.to(ball, { duration: 0.2, yPercent: -50, width: 5, height: 5, opacity: 1, borderWidth: 1, backgroundColor: '#1c1d21', clearProps: 'boxShadow,backdropFilter,zIndex' });
+        }
+      }
+      window.addEventListener('scroll', resetViewCursor, { passive: true });
+      window.addEventListener('wheel', resetViewCursor, { passive: true });
+    })();
   </script>
 </body>
 
