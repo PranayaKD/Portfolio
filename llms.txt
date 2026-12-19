@@ -1,0 +1,54 @@
+# Pranaya Kumar Dash (pranayakd)
+
+> Python, Django & Web Application Developer building custom websites, scalable web applications, SaaS platforms, REST APIs, and e-commerce systems for businesses across Odisha (Bhubaneswar, Cuttack, Puri, Bhadrak) and Bengaluru, India.
+
+## Identity & Contact
+- Name: Pranaya Kumar Dash (alias: pranayakd / Pranaya KD)
+- Role: Python & Django Backend / Web Application Developer
+- Base & Service Areas: Bhubaneswar, Cuttack, Puri, Bhadrak (Odisha, India) & Bengaluru, Karnataka, India (remote worldwide)
+- Website: https://pranayakd.in/
+- Odisha Services Page: https://pranayakd.in/web-application-developer-odisha.html
+- Email: dashpranaya28@gmail.com
+- Phone: +91-7681806202
+- GitHub: https://github.com/PranayaKD
+- LinkedIn: https://linkedin.com/in/pranayakd28
+- Resume: https://pranayakd.in/assets/Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf
+
+## Core Services
+- Custom Web Application Development (Django, DRF, PostgreSQL, HTMX, Bootstrap)
+- Business Websites & SaaS Platforms (multi-tenant architecture, authentication, analytics, SEO-ready)
+- REST API Design & Backend Engineering (JWT, rate limiting, role-based access control, webhooks)
+- Database & Query Optimization (PostgreSQL indexing, `select_for_update()`, atomic transactions, Redis caching)
+- E-Commerce & Payment Gateways (Razorpay, Stripe, HMAC-SHA256 webhook verification, inventory locking)
+- Async Processing & Automation (Celery background workers, Redis queues, Twilio SMS OTP)
+
+## Production Projects & Case Studies
+- [Rentora — Car Rental Platform (Odisha)](https://pranayakd.in/projects/rentora.html): Self-drive car rental engine built for regional fleet operations across Bhubaneswar, Cuttack, Puri, and Bhadrak. Prevents double bookings with `select_for_update()` inside `transaction.atomic()`, dynamic weekend surge pricing (15%) & GST (18%), DigiLocker/KYC validation, Twilio OTP, Razorpay & Stripe payments, backed by 275 Django unit tests. Live: https://rentora-6d1s.onrender.com/
+- [Trimrr — URL Shortener & Analytics SaaS](https://pranayakd.in/projects/trimrr.html): SaaS URL shortener with Redis-cached redirects (PostgreSQL fallback), QR codes, custom aliases, click analytics, Razorpay Pro billing (INR 399/year) with server-side signature verification, and 43 Django unit tests. Live: https://trimrr-3e02.onrender.com/
+- [ShopperMart — Full-Stack E-Commerce Platform](https://pranayakd.in/projects/shoppermart.html): E-commerce store and REST API with product filtering, session guest cart, Razorpay checkout, atomic inventory locks, JWT auth with IP rate limiting (5 req/min on login), UUID primary keys, `select_related` query tuning, and 23 Django unit tests. Live: https://shoppermart.onrender.com
+- [Cliniq.ai — Multi-Tenant AI Healthcare SaaS](https://pranayakd.in/projects/cliniq-ai.html): Multi-tenant clinic booking platform with isolated clinic data, AI appointment booking workflow, semantic search, and async Celery/Redis reminders.
+- [Drive In Style](https://pranayakd.in/projects/drive-in-style.html)
+- [Jyotiksha Security](https://pranayakd.in/projects/jyotiksha-security.html)
+- [AI Assistant](https://pranayakd.in/projects/ai-assistant.html)
+- [Smart Bookmarker](https://pranayakd.in/projects/smart-bookmarker.html)
+
+## Technical Stack
+- Languages: Python 3, SQL, JavaScript, HTML5, CSS3
+- Frameworks: Django, Django REST Framework (DRF), HTMX, Bootstrap 5
+- Data & Caching: PostgreSQL, MySQL, Redis, Django ORM
+- Payments & Comms: Razorpay, Stripe, Twilio Verify, Google OAuth
+- Tooling & Ops: Git, GitHub, Postman, Sentry, Render, Cloudinary, Supabase S3, Django Unit Testing
+
+## Education & Certifications
+- Master of Computer Applications (MCA) — Centurion University of Technology and Management, Bhubaneswar, Odisha (Sep 2022 – Aug 2024, CGPA 8.43/10)
+- Python Backend Developer Trainee — PySpiders, Bengaluru (Apr 2025 – Mar 2026)
+- McKinsey Forward Program — McKinsey & Company (2026)
+- Backend REST API with Python & Django (Advanced) — Udemy (2025)
+- AWS Certified Cloud Practitioner — Amazon Web Services (2024)
+- Programming for Everybody — Coursera (2024)
+
+## Key Pages
+- [Home & Portfolio](https://pranayakd.in/)
+- [Custom Web Application Developer in Odisha](https://pranayakd.in/web-application-developer-odisha.html)
+- [Privacy Policy](https://pranayakd.in/privacy-policy.html)
+- [XML Sitemap](https://pranayakd.in/sitemap.xml)
