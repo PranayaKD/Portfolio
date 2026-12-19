@@ -12,6 +12,7 @@
 - Phone: +91-7681806202
 - GitHub: https://github.com/PranayaKD
 - LinkedIn: https://linkedin.com/in/pranayakd28
+- Dev.to: https://dev.to/pranayakd
 - Resume: https://pranayakd.in/assets/Pranaya_Kumar_Dash_Python_Backend_Developer_Resume.pdf
 
 ## Core Services
@@ -46,6 +47,9 @@
 - Backend REST API with Python & Django (Advanced) — Udemy (2025)
 - AWS Certified Cloud Practitioner — Amazon Web Services (2024)
 - Programming for Everybody — Coursera (2024)
+
+## Technical Writing
+- [How I Prevented Double Bookings in a Django Car Rental Platform Using select_for_update()](https://dev.to/pranayakd/how-i-prevented-double-bookings-in-a-django-car-rental-platform-using-selectforupdate-2ifd) — Dev.to
 
 ## Key Pages
 - [Home & Portfolio](https://pranayakd.in/)
