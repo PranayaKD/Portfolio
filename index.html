@@ -1408,7 +1408,9 @@
       bottom: -12px;
       width: max(100%, 1360px);
       height: 100%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateZ(0);
+      contain: layout style;
+      isolation: isolate;
     }
     .footer-crowd-scrim {
       position: absolute;
@@ -1433,8 +1435,12 @@
       height: var(--size, 340px);
       margin-left: calc(var(--size, 340px) * -0.5);
       transform-origin: center bottom;
+      contain: layout style;
       will-change: transform;
       animation: footerPeepWander var(--wander-dur, 7s) ease-in-out var(--wander-delay, 0s) infinite alternate;
+    }
+    .footer-crowd.is-paused .footer-crowd__person {
+      animation-play-state: paused;
     }
     .footer-crowd__person img {
       display: block;
@@ -1450,6 +1456,8 @@
         drop-shadow(0 -3px 0 var(--pk-surface))
         drop-shadow(2px -2px 0 var(--pk-surface))
         drop-shadow(-2px -2px 0 var(--pk-surface));
+      will-change: transform;
+      backface-visibility: hidden;
     }
     @keyframes footerPeepWander {
       0% {
@@ -1492,6 +1500,8 @@
       background: var(--pk-footer-glass);
       backdrop-filter: blur(8px) saturate(125%);
       -webkit-backdrop-filter: blur(8px) saturate(125%);
+      transform: translateZ(0);
+      will-change: backdrop-filter, transform;
       text-shadow: 0 1px 12px var(--pk-footer-text-shadow);
     }
     .footer-glass-profile {
@@ -3163,9 +3173,15 @@
         align-self: center;
       }
       .ea-book-frame {
-        height: auto;
-        aspect-ratio: 324 / 207;
-        border-radius: 12px;
+        width: 176px;
+        height: 224px;
+        aspect-ratio: auto;
+        margin: 0 auto 12px;
+        border-radius: 0;
+      }
+      .ea-book-3d {
+        width: 136px;
+        height: 188px;
       }
       .ea-pad {
         position: relative;
@@ -4482,7 +4498,7 @@
     });
   </script>
   <script src="assets/js/carousel-squeeze.js?v=5"></script>
-  <script src="assets/js/elias-hero.js?v=6" defer></script>
+  <script src="assets/js/elias-hero.js?v=8" defer></script>
   <script src="assets/js/animated-content.js?v=1" defer></script>
   <script>
     window.addEventListener("load", () => {

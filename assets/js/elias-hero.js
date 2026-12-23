@@ -50,6 +50,49 @@
   }
 
   /* ---------------- 1b. Elias InkSplash (outline wipe -> circle flood -> iris hole) ---------------- */
+  var RETURN_KEY = "pk_return_scroll";
+  var returnY = null;
+  try {
+    var rawReturn = sessionStorage.getItem(RETURN_KEY);
+    if (rawReturn !== null) {
+      sessionStorage.removeItem(RETURN_KEY);
+      var parsedY = parseFloat(rawReturn);
+      if (isFinite(parsedY) && parsedY > 0) returnY = parsedY;
+    }
+  } catch (e) {}
+
+  // Remember scroll position when navigating from homepage to an internal page (projects, FAQ, privacy, etc.)
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.hasAttribute("download") || a.target === "_blank") return;
+    var href = a.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || /^(mailto:|tel:|javascript:|https?:\/\/)/i.test(href)) return;
+    if (/\.html(?:$|[?#])/i.test(href)) {
+      try {
+        var y = (window.ScrollSmoother && ScrollSmoother.get())
+          ? ScrollSmoother.get().scrollTop()
+          : (window.scrollY || window.pageYOffset || 0);
+        sessionStorage.setItem(RETURN_KEY, String(Math.round(y)));
+      } catch (err) {}
+    }
+  }, true);
+
+  function restoreReturnScroll() {
+    if (returnY === null) return;
+    var attempts = 0;
+    function apply() {
+      attempts++;
+      if (window.ScrollSmoother && ScrollSmoother.get()) {
+        ScrollSmoother.get().scrollTo(returnY, false);
+      } else {
+        window.scrollTo(0, returnY);
+      }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      if (attempts < 4) setTimeout(apply, 180);
+    }
+    setTimeout(apply, 40);
+  }
+
   var splash = document.getElementById("eaInkSplash");
   var splashRect = splash ? splash.querySelector(".ea-splash-outline-rect") : null;
   var splashFlood = splash ? splash.querySelector(".ea-splash-flood-circle") : null;
@@ -62,9 +105,10 @@
     splash.classList.add("is-done");
     splash.setAttribute("aria-hidden", "true");
     startReveal();
+    restoreReturnScroll();
   }
 
-  if (splash && !reduced) {
+  if (splash && !reduced && returnY === null) {
     var splashStarted = false;
     var splashSkipped = false;
 
@@ -216,8 +260,14 @@
       }
     }, { passive: true });
 
+    var rafId = 0;
+    function wakeTick() {
+      if (!rafId && onScreen) rafId = requestAnimationFrame(tick);
+    }
+
     hero.addEventListener("pointerenter", function () {
       document.body.classList.add("ea-in-hero");
+      wakeTick();
     }, { passive: true });
 
     hero.addEventListener("pointerleave", function () {
@@ -227,9 +277,12 @@
       spotActive = false;
       cursorVisible = false;
       hero.classList.remove("ea-cursor-on");
+      wakeTick();
     });
 
     function tick() {
+      rafId = 0;
+      if (!onScreen) return;
       curPX += (targetPX - curPX) * 0.08;
       curPY += (targetPY - curPY) * 0.08;
       curSX += (targetSX - curSX) * 0.22;
@@ -254,9 +307,12 @@
       if (curRing) curRing.style.transform = "translate3d(" + curCX.toFixed(1) + "px," + curCY.toFixed(1) + "px,0)";
       if (curDisc) curDisc.style.transform = "translate3d(" + curCX.toFixed(1) + "px," + curCY.toFixed(1) + "px,0)";
 
-      requestAnimationFrame(tick);
+      if (spotActive || Math.abs(targetR - curR) > 0.2 || Math.abs(targetPX - curPX) > 0.002 || Math.abs(targetCX - curCX) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      }
     }
-    requestAnimationFrame(tick);
+    window.addEventListener("scroll", wakeTick, { passive: true });
+    wakeTick();
   }
 
   /* ---------------- 4. Interactive 3D Project Deck ---------------- */
