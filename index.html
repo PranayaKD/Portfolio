@@ -4357,6 +4357,16 @@
               });
 
               stage.appendChild(frag);
+
+              var crowd = stage.parentElement;
+              if (crowd && 'IntersectionObserver' in window) {
+                crowd.classList.add('is-paused');
+                var obs = new IntersectionObserver(function (entries) {
+                  var visible = entries[0] && entries[0].isIntersecting;
+                  crowd.classList.toggle('is-paused', !visible);
+                }, { rootMargin: '240px 0px' });
+                obs.observe(crowd);
+              }
             })();
           </script>
         </section>
