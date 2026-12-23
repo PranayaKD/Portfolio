@@ -57,10 +57,10 @@
       nullTargetWarn: false,
     });
     window.smoother = ScrollSmoother.create({
-      smoothTouch: 0.2,
-      smooth: 0.8,
+      smoothTouch: 0.1,
+      smooth: 0.35,
       effects: true,
-      normalizeScroll: true,
+      normalizeScroll: false,
       ignoreMobileResize: true,
     });
   }

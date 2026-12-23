@@ -177,12 +177,12 @@
     <div style="background: var(--surface); padding: 24px; border-radius: var(--radius-card); border: 1px solid var(--border); margin: 16px 0 32px; overflow-x: auto;">
       <pre class="mermaid">
       graph TD
-          User[Clinic Intake / Patient Entry] -->|1. Sanitized Payload| API[Django REST API Core]
-          API -->|2. Async Task Queue| Celery[Celery Async Pipeline]
-          Celery -->|3. Generate Vector Embedding| Embeddings[OpenAI / Local Embedding Engine]
-          Celery -->|4. Store & Query Semantics| PGVector[(PostgreSQL + PGVector)]
-          PGVector -->|5. Contextual Match| RAG[RAG Context Constructor]
-          RAG -->|6. Pydantic Validated Triaging| Response[Deterministic Patient Triage Output]
+          User["Clinic Intake / Patient Entry"] -->|"1. Sanitized Payload"| API["Django REST API Core"]
+          API -->|"2. Async Task Queue"| Celery["Celery Async Pipeline"]
+          Celery -->|"3. Generate Vector Embedding"| Embeddings["OpenAI / Local Embedding Engine"]
+          Celery -->|"4. Store and Query Semantics"| PGVector[("PostgreSQL + PGVector")]
+          PGVector -->|"5. Contextual Match"| RAG["RAG Context Constructor"]
+          RAG -->|"6. Pydantic Validated Triaging"| Response["Deterministic Patient Triage Output"]
       </pre>
     </div>
 
