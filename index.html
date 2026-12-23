@@ -17,6 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" rel="stylesheet" />
   <title>Pranaya Kumar Dash | Python, Django &amp; Web App Developer in Odisha</title>
   <meta name="title" content="Pranaya Kumar Dash | Python, Django &amp; Web App Developer in Odisha" />
   <meta name="description"
@@ -1408,6 +1409,7 @@
       bottom: -12px;
       width: max(100%, 1360px);
       height: 100%;
+      opacity: 0.72;
       transform: translateX(-50%) translateZ(0);
       contain: layout style;
       isolation: isolate;
@@ -1493,7 +1495,7 @@
     }
     .footer-glass-card {
       padding: 14px;
-      border-radius: 20px;
+      border-radius: 10px;
       border: 0;
       outline: 0;
       box-shadow: none;
@@ -1583,7 +1585,7 @@
       height: 48px;
       padding: 0 16px;
       border: 1px solid var(--pk-dark-line-mid);
-      border-radius: 12px;
+      border-radius: 8px;
       background: var(--pk-footer-input-bg);
       color: var(--pk-surface);
       font-family: var(--body-font, sans-serif);
@@ -1723,7 +1725,7 @@
       .footer-three-col { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .footer-quick-panel { justify-self: start; padding-top: 0; }
       .footer-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
-      .footer-glass-card { padding: 14px; border-radius: 16px; }
+      .footer-glass-card { padding: 14px; border-radius: 10px; }
       .footer-crowd__stage { width: 1080px; }
     }
     @media (max-width: 575px) {
@@ -1921,7 +1923,8 @@
 
     /* Subtle portfolio card hover polish */
     .portfolio-three-item {
-      border: 1px solid transparent;
+      border-radius: 8px !important;
+      border: 1px solid rgba(11, 13, 14, 0.12);
       transition: border-color 0.24s var(--pk-ease);
     }
     .portfolio-three-item:hover {
@@ -1970,8 +1973,9 @@
     }
 
     /* Hide global GSAP #ball cursor inside hero so only Elias cursor shows */
-    body.ea-in-hero #magic-cursor,
-    body.ea-in-hero #magic-cursor #ball {
+    #magic-cursor,
+    #magic-cursor #ball {
+      display: none !important;
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
@@ -2062,9 +2066,10 @@
     }
 
     .ea-splash-text {
-      font-family: var(--ea-display);
-      font-weight: 900;
+      font-family: 'Boldonse', system-ui, sans-serif;
+      font-weight: 400;
       text-anchor: middle;
+      text-transform: uppercase;
       letter-spacing: 0.02em;
     }
 
@@ -3258,7 +3263,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 </head>
 
-<body class="tw-magic-cursor">
+<body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <!--==================== Elias InkSplash Intro Start ====================-->
@@ -3278,13 +3283,13 @@
       </defs>
       <!-- Stage 1: Outline trace wipe left -> right -->
       <g clip-path="url(#eaSplashOutlineClip)" filter="url(#ea-splash-outline)" overflow="visible">
-        <text class="ea-splash-text" x="700" y="216" font-size="210" fill="var(--pk-accent)">PRANAYA</text>
-        <text class="ea-splash-text" x="700" y="422" font-size="248" fill="var(--ea-ink)">DASH</text>
+        <text class="ea-splash-text" x="700" y="216" font-size="185" fill="var(--pk-accent)">PRANAYA</text>
+        <text class="ea-splash-text" x="700" y="422" font-size="220" fill="var(--ea-ink)">DASH</text>
       </g>
       <!-- Stage 2: Circular solid ink flood left -> right -->
       <g clip-path="url(#eaSplashFloodClip)" overflow="visible">
-        <text class="ea-splash-text" x="700" y="216" font-size="210" fill="var(--pk-accent)">PRANAYA</text>
-        <text class="ea-splash-text" x="700" y="422" font-size="248" fill="var(--ea-ink)">DASH</text>
+        <text class="ea-splash-text" x="700" y="216" font-size="185" fill="var(--pk-accent)">PRANAYA</text>
+        <text class="ea-splash-text" x="700" y="422" font-size="220" fill="var(--ea-ink)">DASH</text>
       </g>
     </svg>
   </div>
@@ -4298,11 +4303,11 @@
                 ids[k] = tmp;
               }
 
-              // 3 taller depth layers acting as full-bleed footer background (30 portraits total)
+              // 3 taller depth layers acting as full-bleed footer background (20 portraits total)
               var layers = [
-                { count: 11, zBase: 1, minSize: 280, maxSize: 336, minBottom: 92, maxBottom: 140, minDur: 6.5, maxDur: 10.5 },
-                { count: 10, zBase: 20, minSize: 320, maxSize: 380, minBottom: 32, maxBottom: 76, minDur: 5.2, maxDur: 9.0 },
-                { count: 9, zBase: 40, minSize: 360, maxSize: 428, minBottom: 0, maxBottom: 24, minDur: 4.5, maxDur: 8.2 }
+                { count: 7, zBase: 1, minSize: 280, maxSize: 336, minBottom: 92, maxBottom: 140, minDur: 6.5, maxDur: 10.5 },
+                { count: 7, zBase: 20, minSize: 320, maxSize: 380, minBottom: 32, maxBottom: 76, minDur: 5.2, maxDur: 9.0 },
+                { count: 6, zBase: 40, minSize: 360, maxSize: 428, minBottom: 0, maxBottom: 24, minDur: 4.5, maxDur: 8.2 }
               ];
 
               var isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
@@ -4348,7 +4353,7 @@
                   var img = document.createElement('img');
                   img.src = 'images/footer/peeps/peep-' + (id < 10 ? '0' + id : id) + '.svg';
                   img.alt = '';
-                  img.loading = 'lazy';
+                  img.loading = 'eager';
                   img.decoding = 'async';
                   img.draggable = false;
                   span.appendChild(img);
@@ -4508,7 +4513,7 @@
     });
   </script>
   <script src="assets/js/carousel-squeeze.js?v=5"></script>
-  <script src="assets/js/elias-hero.js?v=8" defer></script>
+  <script src="assets/js/elias-hero.js?v=9" defer></script>
   <script src="assets/js/animated-content.js?v=1" defer></script>
   <script>
     window.addEventListener("load", () => {

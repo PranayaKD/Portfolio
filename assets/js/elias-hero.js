@@ -143,31 +143,31 @@
         if (splashSkipped) return;
         var s = (now - t0) / 1000;
 
-        // 1. Outline wipe left -> right (0.04s .. 0.42s)
+        // 1. Outline wipe left -> right (0.06s .. 0.72s)
         if (splashRect) {
-          var p1 = Math.max(0, Math.min(1, (s - 0.04) / 0.38));
+          var p1 = Math.max(0, Math.min(1, (s - 0.06) / 0.66));
           splashRect.setAttribute("width", (easeOutQuint(p1) * 1400).toFixed(1));
         }
-        // 2. Circle ink flood sweep left -> right (0.32s .. 0.70s)
+        // 2. Circle ink flood sweep left -> right (0.56s .. 1.24s)
         if (splashFlood) {
-          var p2 = Math.max(0, Math.min(1, (s - 0.32) / 0.38));
+          var p2 = Math.max(0, Math.min(1, (s - 0.56) / 0.68));
           var e2 = easeInOutQuart(p2);
           splashFlood.setAttribute("cx", (-260 + e2 * 960).toFixed(1));
           splashFlood.setAttribute("r", (80 + e2 * 940).toFixed(1));
         }
-        // 3. Expanding circular iris hole revealing hero (0.68s .. 1.16s)
-        if (s >= 0.68) {
+        // 3. Expanding circular iris hole revealing hero (1.24s .. 1.98s)
+        if (s >= 1.24) {
           if (!revealed) {
             revealed = true;
             startReveal();
           }
-          var p3 = Math.max(0, Math.min(1, (s - 0.68) / 0.48));
+          var p3 = Math.max(0, Math.min(1, (s - 1.24) / 0.74));
           var r = easeInOutQuart(p3) * maxR;
           var mask = "radial-gradient(circle " + r.toFixed(1) + "px at 50% 50%, transparent " + Math.max(0, r - 1).toFixed(1) + "px, #000 " + r.toFixed(1) + "px)";
           splash.style.webkitMaskImage = mask;
           splash.style.maskImage = mask;
         }
-        if (s < 1.2) {
+        if (s < 2.0) {
           requestAnimationFrame(frame);
         } else {
           finishSplash();
