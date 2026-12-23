@@ -4298,11 +4298,11 @@
                 ids[k] = tmp;
               }
 
-              // 3 taller depth layers acting as full-bleed footer background
+              // 3 taller depth layers acting as full-bleed footer background (30 portraits total)
               var layers = [
-                { count: 14, zBase: 1, minSize: 280, maxSize: 336, minBottom: 92, maxBottom: 140, minDur: 6.5, maxDur: 10.5 },
-                { count: 14, zBase: 20, minSize: 320, maxSize: 380, minBottom: 32, maxBottom: 76, minDur: 5.2, maxDur: 9.0 },
-                { count: 12, zBase: 40, minSize: 360, maxSize: 428, minBottom: 0, maxBottom: 24, minDur: 4.5, maxDur: 8.2 }
+                { count: 11, zBase: 1, minSize: 280, maxSize: 336, minBottom: 92, maxBottom: 140, minDur: 6.5, maxDur: 10.5 },
+                { count: 10, zBase: 20, minSize: 320, maxSize: 380, minBottom: 32, maxBottom: 76, minDur: 5.2, maxDur: 9.0 },
+                { count: 9, zBase: 40, minSize: 360, maxSize: 428, minBottom: 0, maxBottom: 24, minDur: 4.5, maxDur: 8.2 }
               ];
 
               var isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
@@ -4348,7 +4348,7 @@
                   var img = document.createElement('img');
                   img.src = 'images/footer/peeps/peep-' + (id < 10 ? '0' + id : id) + '.svg';
                   img.alt = '';
-                  img.loading = 'eager';
+                  img.loading = 'lazy';
                   img.decoding = 'async';
                   img.draggable = false;
                   span.appendChild(img);
