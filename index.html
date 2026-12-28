@@ -3488,6 +3488,71 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
     rel="stylesheet">
+  <style id="pk-polish-7">
+    /* 1. Eased motion (0.7s ease-out — intentional, never linear) */
+    :root {
+      --pk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --pk-dur: 0.7s;
+      /* 3. Four-step font scale */
+      --fs-display: clamp(2.5rem, 5.2vw, 4.75rem);
+      --fs-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+      --fs-body: 1rem;
+      --fs-meta: 0.8125rem;
+      /* 5. Single accent color */
+      --pk-accent: #CCFF00;
+    }
+
+    a,
+    button,
+    .portfolio-three-item,
+    .service-three-single,
+    .footer-input,
+    .footer-glass-card {
+      transition-duration: var(--pk-dur);
+      transition-timing-function: var(--pk-ease);
+    }
+
+    /* 2. Tighter display headings (-3% tracking) */
+    h1,
+    h2,
+    .about-three-title,
+    .footer-display-title,
+    .service-three-title {
+      letter-spacing: -0.03em;
+    }
+
+    .about-three-title {
+      font-size: var(--fs-display) !important;
+      line-height: 1.04;
+    }
+
+    .footer-display-title {
+      font-size: var(--fs-h2) !important;
+      line-height: 1.05;
+    }
+
+    /* 4. More breathing room between sections */
+    #about,
+    #services,
+    #portfolio,
+    #experience {
+      padding-top: clamp(72px, 8vw, 128px);
+      padding-bottom: clamp(72px, 8vw, 128px);
+    }
+
+    /* 7. One consistent horizontal grid */
+    #about .container,
+    #services .container,
+    #portfolio .container,
+    #experience .container,
+    #contact .container {
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(20px, 4vw, 56px);
+      padding-right: clamp(20px, 4vw, 56px);
+    }
+  </style>
 </head>
 
 <body>
@@ -4475,9 +4540,9 @@
           </div>
           <div class="footer-crowd-scrim" aria-hidden="true"></div>
           <div class="container tw-container-1800-px footer-content">
-            <div class="footer-three-col" data-ac data-ac-distance="48" data-ac-duration="0.85" data-ac-blur="3"
-              data-ac-stagger="0.12" data-ac-threshold="0.08">
-              <h2 class="footer-display-title text-white tw-char-animation mb-0">
+            <div class="footer-three-col" data-ac data-ac-distance="16" data-ac-duration="0.25" data-ac-blur="3"
+              data-ac-stagger="0.03" data-ac-threshold="0.01">
+              <h2 class="footer-display-title text-white mb-0">
                 Let’s create something meaningful
               </h2>
               <nav class="footer-quick-panel" aria-label="Footer Quick Links">
