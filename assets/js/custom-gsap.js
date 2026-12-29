@@ -47,7 +47,7 @@
     });
   }
   smoothSctoll();
-  if ($("#smooth-wrapper").length && $("#smooth-content").length) {
+  if ($("#smooth-wrapper").length && $("#smooth-content").length && window.innerWidth > 768) {
     gsap.registerPlugin(
       ScrollTrigger,
       ScrollSmoother,

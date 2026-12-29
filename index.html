@@ -17,7 +17,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <link href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" rel="stylesheet" />
   <title>Pranaya Kumar Dash | Web App Developer in Bhadrak, Odisha</title>
   <meta name="title" content="Pranaya Kumar Dash | Web App Developer in Bhadrak, Odisha" />
   <meta name="description"
@@ -169,6 +168,8 @@
   <!-- Preconnect & Preload for Core Web Vitals (LCP/CLS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" /></noscript>
   <link rel="preload" as="image" href="images/hero_banner.webp" fetchpriority="high" type="image/webp" />
 
   <!-- Stylesheets -->
@@ -2150,7 +2151,7 @@
 
     /* Liquid dark glassmorphism header while over the obsidian hero */
     header.header:not(.fixed-header) .profile-logo-btn {
-      background: var(--ea-glass-bg) !important;
+      background: rgba(16, 16, 18, 0.78) !important;
       border: 0 !important;
       outline: 0 !important;
       backdrop-filter: blur(18px) saturate(160%);
@@ -3487,7 +3488,10 @@
   </noscript>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet"></noscript>
   <style id="pk-polish-7">
     /* 1. Eased motion (0.7s ease-out — intentional, never linear) */
     :root {
@@ -4358,8 +4362,8 @@
                       </div>
                       <div class="d-flex align-items-center gap-2">
                         <a class="project-live-demo-btn" href="https://rentora-6d1s.onrender.com/" target="_blank"
-                          rel="noopener noreferrer">
-                          Live Demo <i class="ph ph-arrow-square-out"></i>
+                          rel="noopener noreferrer" aria-label="Live Demo — Rentora Car Rental Platform">
+                          Live Demo <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
                         </a>
                         <div class="portfolio-three-button">
                           <a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white"
@@ -4404,8 +4408,8 @@
                       </div>
                       <div class="d-flex align-items-center gap-2">
                         <a class="project-live-demo-btn" href="https://shoppermart.onrender.com" target="_blank"
-                          rel="noopener noreferrer">
-                          Live Demo <i class="ph ph-arrow-square-out"></i>
+                          rel="noopener noreferrer" aria-label="Live Demo — ShopperMart E-Commerce Platform">
+                          Live Demo <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
                         </a>
                         <div class="portfolio-three-button">
                           <a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white"
@@ -4450,8 +4454,8 @@
                       </div>
                       <div class="portfolio-three-button d-flex align-items-center gap-2">
                         <a class="project-live-demo-btn" href="https://trimrr-3e02.onrender.com/" target="_blank"
-                          rel="noopener noreferrer" title="Open Live Site">
-                          Live Demo <i class="ph ph-arrow-square-out"></i>
+                          rel="noopener noreferrer" title="Open Live Site" aria-label="Live Demo — Trimrr URL Analytics SaaS">
+                          Live Demo <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
                         </a>
                         <a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white"
                           href="projects/trimrr.html" aria-label="View Trimrr URL Analytics SaaS case study"><i
@@ -4692,7 +4696,9 @@
                   var img = document.createElement('img');
                   img.src = 'images/footer/peeps/peep-' + (id < 10 ? '0' + id : id) + '.svg';
                   img.alt = '';
-                  img.loading = 'eager';
+                  img.width = Math.round(size);
+                  img.height = Math.round(size);
+                  img.loading = 'lazy';
                   img.decoding = 'async';
                   img.draggable = false;
                   span.appendChild(img);
